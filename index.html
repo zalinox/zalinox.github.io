@@ -18,9 +18,9 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start; /* İçeriği ekranın en üstüne yaslar */
             text-align: center;
-            padding: 20px;
+            padding: 0 20px 20px 20px; /* Üst boşluk sıfırlandı */
         }
         .container {
             max-width: 750px;
@@ -34,12 +34,13 @@
             width: 100%;
             height: auto;
             mix-blend-mode: multiply;
+            margin-top: -35px;    /* Logonun kendi içindeki üst beyaz boşluğu keser */
             margin-bottom: -35px; /* Logo ile baca arasındaki boşluğu kapatır */
             position: relative;
             z-index: 2;
         }
         .baca-gorsel {
-            max-width: 680px; /* Yatay görseldeki bacayı büyük gösterir */
+            max-width: 680px;
             width: 100%;
             height: auto;
             mix-blend-mode: multiply;
