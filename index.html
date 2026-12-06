@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">   
+<html lang="tr">
 <head>
-     <link rel="icon" type="image/png" href="favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZALINOX - Paslanmaz Çelik Baca ve Endüstriyel Çözümler</title>
+    <link rel="icon" type="image/png" href="favicon.png">
     <style>
         * {
             margin: 0;
@@ -15,69 +15,69 @@
             background-color: #FFFFFF;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             color: #0b2447;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            width: 100%;
             text-align: center;
             padding: 20px;
         }
         .container {
             max-width: 750px;
             width: 100%;
-            background-color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         .logo {
-            max-width: 100%;
-            width: 550px;
+            max-width: 480px;
+            width: 100%;
             height: auto;
-            margin-bottom: 35px;
+            mix-blend-mode: multiply;
+            margin-bottom: -35px; /* Logo ile baca arasındaki boşluğu kapatır */
+            position: relative;
+            z-index: 2;
+        }
+        .baca-gorsel {
+            max-width: 680px; /* Yatay görseldeki bacayı büyük gösterir */
+            width: 100%;
+            height: auto;
+            mix-blend-mode: multiply;
+            margin-bottom: 15px;
         }
         .status-text {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             font-weight: 700;
-            color: #0b2447;
             margin-bottom: 18px;
+            color: #0b2447;
         }
         .contact-info {
-            font-size: 1.15rem;
-            font-weight: 500;
-            color: #19376d;
-            line-height: 1.8;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #0b2447;
         }
         .contact-info a {
             color: #0b2447;
             text-decoration: none;
-            font-weight: 600;
         }
         .contact-info a:hover {
             text-decoration: underline;
-        }
-        @media (max-width: 600px) {
-            .status-text {
-                font-size: 1.25rem;
-            }
-            .contact-info {
-                font-size: 1rem;
-            }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Logo dosya adını GitHub'a yüklediğiniz dosya adıyla birebir aynı yapın -->
         <img src="logo.jpg" alt="Zalinox Logo" class="logo">
-         <div style="margin: 20px 0;">
-            <img src="baca.jpg" alt="Zalinox Endüstriyel Baca" style="max-width: 280px; width: 100%; height: auto; mix-blend-mode: multiply;">
-        </div>
-         <p class="status-text">Web sitemiz güncelleme aşamasındadır.</p>
         
+        <img src="baca.jpg" alt="Zalinox Endüstriyel Baca" class="baca-gorsel">
+
+        <p class="status-text">Web sitemiz güncelleme aşamasındadır.</p>
+
         <div class="contact-info">
             <strong>İletişim:</strong><br>
             E-Posta: <a href="mailto:info@zalinox.com">info@zalinox.com</a><br>
-            Yenal ZALOĞLU: <a href="Yenal ZALOĞLU:+905357002223">+90 535 700 22 23</a><br> 
+            Yenal ZALOĞLU: <a href="tel:+905357002223">+90 535 700 22 23</a><br>
             Tuğba ZALOĞLU: <a href="tel:+905550936694">+90 555 093 66 94</a>
         </div>
     </div>
