@@ -9,14 +9,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #e6f1fe 0%, #f5faff 55%, #e8f2fe 100%);
+      background: linear-gradient(180deg, #e6f1fe 0%, #f4f9ff 55%, #e8f2fe 100%);
       color: #1a2433;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Belirgin Arka Plan ZAL Filigranı */
     .watermark {
       position: fixed;
       top: 56%;
@@ -30,54 +29,57 @@
       z-index: 0;
     }
 
-    /* Üst Header & Logo */
+    /* Büyük ve Net ZALINOX Logo Alanı */
     header {
       position: relative;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      border-bottom: 1px solid #cfe0f5;
+      background: #ffffff;
+      border-bottom: 1.5px solid #cfe0f5;
       text-align: center;
-      padding: 8px 16px;
+      padding: 12px 16px 10px;
+      box-shadow: 0 4px 18px rgba(10, 37, 64, 0.06);
     }
-    .logo-wrap { display: inline-block; cursor: pointer; }
+    .logo-wrap {
+      display: inline-block;
+      cursor: pointer;
+    }
     .logo-wrap img {
-      height: 100px;
+      height: 155px;
       width: auto;
-      max-width: 88vw;
+      max-width: 94vw;
+      object-fit: contain;
       display: block;
       margin: 0 auto;
     }
     .subbar {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #506176;
-      margin-top: 2px;
+      margin-top: 4px;
     }
     .subbar strong { color: #0a2540; }
 
-    /* Ana Sahne */
     .stage {
       position: relative;
       z-index: 5;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 16px 32px;
+      padding: 16px 16px 32px;
     }
 
-    /* Üst Menü Şeridi (Şapka: Hakkımızda ve Altında Sırayla Ürünlerimiz, Referanslarımız, İletişim) */
     .top-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .nav-pill {
       background: #ffffff;
       border: 1.5px solid #c6dcf7;
       color: #0a2540;
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(10, 37, 64, 0.06);
@@ -87,17 +89,16 @@
       background: #0a2540;
       color: #ffffff;
       border-color: #0a2540;
-      transform: translateY(-1px);
     }
 
-    /* Gömülü Görsel Sahnesi (3 Aşamalı Geçiş Animasyonu) */
     .anim-frame-wrap {
       background: #ffffff;
       border: 1.5px solid #cfe0f5;
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 14px 36px rgba(10, 37, 64, 0.12);
+      box-shadow: 0 12px 32px rgba(10, 37, 64, 0.10);
     }
+
     .anim-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -109,7 +110,7 @@
       border-bottom: 1px solid #e6effa;
     }
     .step-badge {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #0a2540;
     }
@@ -127,7 +128,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
     .step-btn:hover, .step-btn.active {
       background: #0056b3;
@@ -135,68 +135,46 @@
       border-color: #0056b3;
     }
 
-    /* Gömülü Görsel & Dinamik Odak Geçişi */
     .viewport {
       position: relative;
       width: 100%;
+      min-height: 360px;
       border-radius: 12px;
       overflow: hidden;
-      background: #0f172a;
+      background: linear-gradient(135deg, #eef6ff 0%, #dcebfa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
     .viewport img {
       width: 100%;
+      max-height: 520px;
       height: auto;
+      object-fit: contain;
       display: block;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .viewport.step-1 img { transform: scale(1.08) translateY(-4px); }
+    .viewport.step-2 img { transform: scale(1.14) translateY(-10px); }
+    .viewport.step-3 img { transform: scale(1.04) translateY(0px); }
 
-    /* Aşama 0: Tam 3'lü Mühendislik Akışı Görünümü */
-    .viewport.step-0 img {
-      transform: scale(1) translate(0%, 0%);
-      filter: brightness(1);
-    }
-    /* Aşama 1: 01. Seçim & Tıklama (Sol Panel Odak) */
-    .viewport.step-1 img {
-      transform: scale(1.24) translate(25%, 0%);
-      filter: brightness(1.04);
-    }
-    /* Aşama 2: 02. Mekanik Yükselme & Perde Geçiş (Orta Panel Odak) */
-    .viewport.step-2 img {
-      transform: scale(1.24) translate(0%, 0%);
-      filter: brightness(1.05);
-    }
-    /* Aşama 3: 03. Hakkımızda Panelinin Açılması (Sağ Panel Odak) */
-    .viewport.step-3 img {
-      transform: scale(1.24) translate(-25%, 0%);
-      filter: brightness(1.04);
-    }
-
-    /* Görsel Altındaki Kurumsal Özet & Diğer Menü İçerikleri */
     .info-section {
       margin-top: 16px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid #cfe0f5;
       border-radius: 14px;
       padding: 20px 24px;
       box-shadow: 0 8px 24px rgba(10, 37, 64, 0.06);
+      animation: fadePanel 0.35s ease;
     }
-    .info-section h2 {
-      color: #0a2540;
-      font-size: 20px;
-      margin-bottom: 10px;
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .info-section h3 {
-      color: #0a2540;
-      font-size: 16px;
-      margin: 12px 0 6px;
-    }
-    .info-section p {
-      line-height: 1.62;
-      color: #334155;
-      font-size: 14.5px;
-      margin-bottom: 10px;
-    }
+    .info-section h2 { color: #0a2540; font-size: 20px; margin-bottom: 10px; }
+    .info-section h3 { color: #0a2540; font-size: 16px; margin: 12px 0 6px; }
+    .info-section p { line-height: 1.62; color: #334155; font-size: 14.5px; margin-bottom: 10px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -221,7 +199,7 @@
     }
 
     @media (max-width: 768px) {
-      .logo-wrap img { height: 78px; }
+      .logo-wrap img { height: 105px; }
       .viewport.step-1 img,
       .viewport.step-2 img,
       .viewport.step-3 img {
@@ -242,7 +220,6 @@
   </header>
 
   <main class="stage">
-    <!-- Şapka: Hakkımızda ve Altında Sırayla Ürünlerimiz, Referanslarımız, İletişim -->
     <nav class="top-nav">
       <button class="nav-pill active" id="tab-hakkimizda" onclick="showTab('hakkimizda')">HAKKIMIZDA (Şapka)</button>
       <button class="nav-pill" id="tab-urunlerimiz" onclick="showTab('urunlerimiz')">ÜRÜNLERİMİZ</button>
@@ -250,25 +227,23 @@
       <button class="nav-pill" id="tab-iletisim" onclick="showTab('iletisim')">İLETİŞİM</button>
     </nav>
 
-    <!-- Gömülü 3 Aşamalı Mühendislik Geçiş Görseli -->
     <section class="anim-frame-wrap">
       <div class="anim-toolbar">
         <div class="step-badge" id="stepLabel">01. SEÇİM & TIKLAMA → 02. MEKANİK YÜKSELME → 03. HAKKIMIZDA PANELİ</div>
         <div class="step-controls">
-          <button class="step-btn active" id="btn-s0" onclick="setStep(0)">Tam Akış</button>
+          <button class="step-btn active" id="btn-s0" onclick="setStep(0)">Tam Görünüm</button>
           <button class="step-btn" id="btn-s1" onclick="setStep(1)">01. Seçim & Tıklama</button>
-          <button class="step-btn" id="btn-s2" onclick="setStep(2)">02. Yükselme & Perde</button>
-          <button class="step-btn" id="btn-s3" onclick="setStep(3)">03. Hakkımızda Paneli</button>
-          <button class="step-btn" onclick="playSequence()">▶ Animasyonu Oynat</button>
+          <button class="step-btn" id="btn-s2" onclick="setStep(2)">02. Yükselme & Geçiş</button>
+          <button class="step-btn" id="btn-s3" onclick="setStep(3)">03. Panel Odak</button>
+          <button class="step-btn" onclick="playSequence()">▶ Geçişi Oynat</button>
         </div>
       </div>
 
       <div class="viewport step-0" id="viewport" onclick="nextStep()">
-        <img src="hakkimizda-gecis.jpg" alt="ZALINOX Hakkımızda 1. Modül Özel Mühendislik Geçiş Animasyonu" />
+        <img id="mainVisual" src="hakkimizda-gecis.jpg" alt="ZALINOX Hakkımızda Özel Mühendislik Geçiş Sahnesi" />
       </div>
     </section>
 
-    <!-- Seçilen Menü İçeriği -->
     <section class="info-section" id="infoSection"></section>
   </main>
 
@@ -277,14 +252,15 @@
     var animTimer = null;
 
     var stepTexts = [
-      "01. SEÇİM & TIKLAMA → 02. MEKANİK YÜKSELME → 03. HAKKIMIZDA PANELİ (Aşamaya tıklayın veya Oynat'a basın)",
-      "01. SEÇİM & TIKLAMA (CLICK) — Dairesel çift cidarlı şapka modülü seçimi",
-      "02. MEKANİK YÜKSELME & PERDE GEÇİŞ ANİMASYONU (TRANSITION) — Şapkanın yükselip perdeyi açması",
-      "03. HAKKIMIZDA PANELİNİN AÇILMASI (REVEAL) — Kurumsal panel ve 20 yıllık tecrübe sunumu"
+      "01. SEÇİM & TIKLAMA → 02. MEKANİK YÜKSELME → 03. HAKKIMIZDA PANELİ",
+      "01. SEÇİM & TIKLAMA — Şapka / Modül seçimi",
+      "02. MEKANİK YÜKSELME & GEÇİŞ — Modül yükselme hareketi",
+      "03. PANEL ODAK — Kurumsal içerik görünümü"
     ];
 
     var tabs = {
       hakkimizda: {
+        img: "hakkimizda-gecis.jpg",
         html: '<h2>Hakkımızda | ZALINOX®</h2>' +
               '<h3>20 Yıllık Sektör Tecrübesiyle Mühendislik ve Üretim Gücü</h3>' +
               '<p><strong>ZALINOX® Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, 20 yılı aşkın saha ve imalat deneyimiyle konut projelerinden ticari yapılara, sanayi tesislerinden enerji merkezlerine kadar geniş bir alanda güvenilir baca ve havalandırma çözümleri sunmaktadır.</p>' +
@@ -294,14 +270,16 @@
               '<div class="box"><h4>Yetkin Saha & Denetim Kadrosu</h4><p>MYK belgeli montaj ve kontrol ekibimizle UBKS kayıtları, sızdırmazlık testleri ve periyodik baca kontrollerinde eksiksiz teknik destek.</p></div></div>'
       },
       urunlerimiz: {
+        img: "baca.jpg",
         html: '<h2>Ürünlerimiz | Dairesel Çift Cidarlı Baca Sistemleri</h2>' +
               '<p>Dairesel kesitli, AISI 316L iç cidar ve yüksek yoğunluklu taşyünü izolasyonlu paslanmaz çelik baca çözümlerimiz:</p>' +
               '<div class="grid"><div class="box"><h4>Çift Cidarlı İzolasyonlu Bacalar</h4><p>AISI 316L iç cidar, yüksek yoğunluklu taşyünü yalıtım (30–50 mm) ve AISI 304 dış cidar ile dış cephe ve merkezi sistem uygulamaları.</p></div>' +
-              '<div class="box"><h4>Tek Cidar & Kaskad Sistemler</h4><p>Yoğuşmalı kazan ve şaft içi hatlar için sızdırmaz modüler boru, 45° S-ofset dirsek ve temizleme kapaklı T-modüller.</p></div>' +
+              '<div class="box"><h4>Tek Cidar & Kaskad Sistemler</h4><p>Yoğuşmalı kazan ve şaft içi hatlar için sızdırmaz modüler boru, dirsek ve T-parçalar.</p></div>' +
               '<div class="box"><h4>Yağmur & Rüzgâr Şapkaları</h4><p>Dairesel baca çıkışları ve panjurlu şaft şapkaları ile baca çekişini koruyan özel imalatlar.</p></div>' +
               '<div class="box"><h4>Jeneratör & Kaide Sistemleri</h4><p>Yüksek sıcaklığa ve titreşime dayanıklı kompansatörlü, susturuculu ve zemin taşıma sehpalı özel üretim hatlar.</p></div></div>'
       },
       referanslarimiz: {
+        img: "baca.jpg",
         html: '<h2>Referanslarımız & Belgeler</h2>' +
               '<p>Tüm baca imalat ve montaj süreçlerimiz ulusal ve uluslararası standartlara uygun olarak yürütülmektedir.</p>' +
               '<div class="grid"><div class="box"><h4>CE & EN 1856 Uygunluk</h4><p>Gaz sızdırmazlık, ısıl dayanım, yoğuşma direnci ve korozyon dayanımı kriterlerine uygun mühendislik kalitesi.</p></div>' +
@@ -325,8 +303,7 @@
     function setStep(s) {
       if (animTimer) { clearInterval(animTimer); animTimer = null; }
       currentStep = s;
-      var vp = document.getElementById('viewport');
-      vp.className = 'viewport step-' + s;
+      document.getElementById('viewport').className = 'viewport step-' + s;
       document.getElementById('stepLabel').textContent = stepTexts[s];
       for (var i = 0; i <= 3; i++) {
         var b = document.getElementById('btn-s' + i);
@@ -344,30 +321,3 @@
       var idx = 0;
       setStep(seq[idx]);
       animTimer = setInterval(function() {
-        idx++;
-        if (idx >= seq.length) {
-          clearInterval(animTimer);
-          animTimer = null;
-          return;
-        }
-        setStep(seq[idx]);
-      }, 1500);
-    }
-
-    function showTab(key) {
-      var keys = ['hakkimizda', 'urunlerimiz', 'referanslarimiz', 'iletisim'];
-      for (var i = 0; i < keys.length; i++) {
-        document.getElementById('tab-' + keys[i]).classList.toggle('active', keys[i] === key);
-      }
-      document.getElementById('infoSection').innerHTML = tabs[key].html;
-      if (key === 'hakkimizda') {
-        playSequence();
-      } else {
-        setStep(0);
-      }
-    }
-
-    document.getElementById('infoSection').innerHTML = tabs.hakkimizda.html;
-  </script>
-</body>
-</html>
