@@ -1,135 +1,539 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZALINOX® | Paslanmaz Çelik Baca ve Endüstriyel Çözümler</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#ebf4ff;color:#1a2433;min-height:100vh;position:relative}
-.wm{position:fixed;top:55%;left:50%;transform:translate(-50%,-50%);width:75%;max-width:860px;opacity:.17;filter:blur(3px);pointer-events:none;z-index:0}
-header{position:relative;z-index:10;background:#fff;border-bottom:1px solid #d0e2f7;text-align:center;padding:8px 16px}
-.lw{width:420px;max-width:85%;height:100px;margin:0 auto;overflow:hidden;cursor:pointer}
-.lw img{width:100%;height:auto;margin-top:-42px}
-.sb{font-size:12px;color:#506176;margin-top:2px}
-.sb strong{color:#0a2540}
-.wrap{position:relative;z-index:5;max-width:960px;margin:0 auto;padding:14px 16px 26px}
-.hint{text-align:center;margin-bottom:14px}
-.hint span{display:inline-block;background:#fff;border:1px solid #c6dcf7;color:#0a2540;font-size:12px;font-weight:600;padding:5px 16px;border-radius:20px}
-.row{display:table;width:100%;table-layout:fixed;margin-bottom:12px;cursor:pointer;transition:transform .35s ease,opacity .35s ease}
-.row:hover{transform:scale(1.015)}
-.row:hover .card{border-color:#0077e6;box-shadow:0 8px 20px rgba(0,86,179,.16);background:#fff}
-.cell{display:table-cell;vertical-align:middle}
-.mid{width:170px;text-align:center}
-.card{background:rgba(255,255,255,.94);border:1.5px solid #cfe0f5;border-radius:10px;padding:10px 16px;transition:all .25s ease}
-.l{text-align:right}.r{text-align:left}
-.t1{font-size:15px;font-weight:800;color:#0a2540}
-.s1{font-size:12px;color:#506176;margin-top:2px}
-.t2{font-size:12px;font-weight:700;color:#253447}
-.s2{font-size:11.5px;color:#0056b3;font-weight:600;margin-top:2px}
-.row svg{width:156px;height:76px;filter:drop-shadow(0 4px 6px rgba(15,30,50,.18));transition:transform .5s ease}
-.dim .row:not(.act){opacity:0;transform:translateY(30px);pointer-events:none}
-.hak .row[data-p="hakkimizda"]{transform:translateY(-8px) scale(1.06)}
-.hak .row[data-p="hakkimizda"] .card{opacity:0}
-.hak .row[data-p="hakkimizda"] svg{transform:translateY(-10px) scale(1.12)}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,37,64,.45);z-index:50;padding:20px;overflow-y:auto}
-.modal.show{display:block}
-.mbox{background:#fff;max-width:800px;margin:40px auto;border-radius:14px;border:1px solid #cfe0f5;padding:24px 28px;box-shadow:0 20px 50px rgba(10,37,64,.25);animation:su .4s ease}
-.modal.hmode .mbox{margin-top:135px;border-top:4px solid #0056b3;animation:du .55s ease}
-@keyframes su{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-@keyframes du{from{opacity:0;transform:translateY(-25px) scaleY(.85)}to{opacity:1;transform:translateY(0) scaleY(1)}}
-.mh{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #e6effa;padding-bottom:12px;margin-bottom:16px}
-.mt{font-size:11.5px;font-weight:700;color:#0056b3}
-.mtt{font-size:22px;font-weight:800;color:#0a2540;margin-top:2px}
-.bc{background:#0a2540;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
-.bc:hover{background:#0056b3}
-.mb h3{color:#0a2540;font-size:16px;margin:12px 0 6px}
-.mb p{line-height:1.6;color:#334155;margin-bottom:12px;font-size:14.5px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
-.bx{background:#f4f9ff;border:1px solid #d5e5f7;border-radius:10px;padding:14px}
-.bx h4{color:#0a2540;margin-bottom:5px;font-size:15px}
-.bx p{font-size:13.5px;margin:0}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.fg input,.fg select,.fg textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit}
-.fg textarea{grid-column:1/-1;min-height:80px}
-.bw{grid-column:1/-1;background:#16a34a;color:#fff;border:none;padding:12px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
-.cl{display:inline-block;margin-top:5px;color:#0056b3;font-weight:600;text-decoration:none;font-size:14px}
-@media(max-width:768px){.row,.cell{display:block;width:100%;text-align:center}.l,.r{text-align:center}.mid{width:100%;margin:6px 0}.fg{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZALINOX® | Paslanmaz Çelik Baca ve Endüstriyel Çözümler</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #e6f1fe 0%, #f5faff 50%, #e8f2fe 100%);
+      color: #1a2433;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Arka Plan Belirgin Bulanık ZAL Filigranı */
+    .watermark {
+      position: fixed;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78%;
+      max-width: 900px;
+      opacity: 0.17;
+      filter: blur(3.5px);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 0;
+      transition: all 0.6s ease;
+    }
+    body.hak-open .watermark {
+      opacity: 0.10;
+      transform: translate(-50%, -44%) scale(1.12);
+    }
+
+    /* Üst Header & Kesintisiz Büyük Logo */
+    header {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid #d0e2f7;
+      text-align: center;
+      padding: 6px 16px 8px;
+    }
+    .logo-link {
+      display: inline-block;
+      cursor: pointer;
+    }
+    .logo-link img {
+      height: 112px;
+      width: auto;
+      max-width: 90vw;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      mix-blend-mode: multiply;
+      transition: transform 0.3s ease;
+    }
+    .logo-link:hover img {
+      transform: scale(1.02);
+    }
+    .subbar {
+      font-size: 12px;
+      color: #506176;
+      margin-top: 2px;
+    }
+    .subbar strong { color: #0a2540; }
+
+    /* Ana Sahne */
+    .stage {
+      position: relative;
+      z-index: 5;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+    }
+    .hint {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .hint span {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #c6dcf7;
+      color: #0a2540;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 16px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.06);
+    }
+
+    /* Gerçekçi 3B Baca Görselli 3 Sütunlu Etkileşimli Izgara */
+    .assembly {
+      display: grid;
+      grid-template-columns: 1fr 270px 1fr;
+      align-items: stretch;
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto;
+      transition: all 0.5s ease;
+    }
+
+    .col-cards {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #cfe0f5;
+      border-radius: 11px;
+      padding: 11px 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 35, 60, 0.05);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .card:hover {
+      border-color: #0077e6;
+      background: #ffffff;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(0, 86, 179, 0.16);
+    }
+    .card.left { text-align: right; }
+    .card.right { text-align: left; }
+    .card.spacer {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .mod-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0056b3;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0a2540;
+      margin-top: 1px;
+    }
+    .sub {
+      font-size: 11.5px;
+      color: #506176;
+      margin-top: 2px;
+    }
+
+    /* Ortadaki Gerçekçi 3B Paslanmaz Çelik Baca Görseli & Tıklanabilir Bölgeler */
+    .chimney-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chimney-visual img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      border-radius: 12px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    /* Görsel Üzerindeki 5 Görünmez Tıklama Bölgesi */
+    .hotspot {
+      position: absolute;
+      left: 10%;
+      width: 80%;
+      height: 18%;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hotspot:hover {
+      background: rgba(0, 119, 230, 0.08);
+      box-shadow: 0 0 0 2px rgba(0, 119, 230, 0.35);
+    }
+    .hs-1 { top: 2%; }
+    .hs-2 { top: 21%; }
+    .hs-3 { top: 40%; }
+    .hs-4 { top: 59%; }
+    .hs-5 { top: 79%; }
+
+    /* HAKKIMIZDA ÖZEL ANİMASYONU (Şapka Kalkışı + Kartların Çekilmesi) */
+    .assembly.dimmed .card:not(.active-card) {
+      opacity: 0;
+      transform: translateY(25px) scale(0.92);
+      pointer-events: none;
+    }
+    .assembly.hak-active .chimney-visual img {
+      transform: translateY(-22px) scale(1.08);
+      filter: drop-shadow(0 16px 28px rgba(0, 86, 179, 0.32));
+    }
+    .assembly.hak-active .card[data-p="hakkimizda"] {
+      transform: translateY(-14px) scale(1.06);
+      border-color: #0056b3;
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 86, 179, 0.24);
+      z-index: 65;
+    }
+
+    /* Açılır İçerik Penceresi */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 37, 64, 0.42);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s ease;
+    }
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 820px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 1px solid #cfe0f5;
+      padding: 24px 28px;
+      box-shadow: 0 24px 60px rgba(10, 37, 64, 0.28);
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal.show .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Hakkımızda Özel 3B Perde Açılışı */
+    .modal.hak-mode {
+      align-items: flex-start;
+      padding-top: 195px;
+      background: rgba(10, 37, 64, 0.28);
+    }
+    .modal.hak-mode .modal-box {
+      border-top: 4px solid #0056b3;
+      transform-origin: top center;
+      transform: perspective(900px) rotateX(-22deg) translateY(-25px) scaleY(0.8);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    .modal.hak-mode.show .modal-box {
+      transform: perspective(900px) rotateX(0deg) translateY(0) scaleY(1);
+      opacity: 1;
+    }
+
+    /* Sıralı Metin Giriş Animasyonu */
+    .stagger {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .m-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #e6effa;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .m-tag { font-size: 11.5px; font-weight: 700; color: #0056b3; }
+    .m-title { font-size: 22px; font-weight: 800; color: #0a2540; margin-top: 2px; }
+    .btn-close {
+      background: #0a2540;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-close:hover { background: #0056b3; }
+
+    .m-body h3 { color: #0a2540; font-size: 16px; margin: 12px 0 6px; }
+    .m-body h3:first-child { margin-top: 0; }
+    .m-body p { line-height: 1.6; color: #334155; margin-bottom: 12px; font-size: 14.5px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .box {
+      background: #f4f9ff;
+      border: 1px solid #d5e5f7;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .box h4 { color: #0a2540; margin-bottom: 5px; font-size: 15px; }
+    .box p { font-size: 13.5px; margin: 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-grid textarea { grid-column: 1 / -1; min-height: 80px; }
+    .btn-wa {
+      grid-column: 1 / -1;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .clink {
+      display: inline-block;
+      margin-top: 5px;
+      color: #0056b3;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .logo-link img { height: 82px; }
+      .assembly { grid-template-columns: 1fr; }
+      .card.spacer { display: none; }
+      .card.left, .card.right { text-align: center; }
+      .chimney-visual img { max-height: 340px; }
+      .modal.hak-mode { padding-top: 140px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<img src="favicon.png" alt="ZAL" class="wm">
-<header>
-  <div class="lw" onclick="cls()"><img src="logo.jpg" alt="ZALINOX"></div>
-  <div class="sb"><strong>MODÜLER ETKİLEŞİMLİ BACA SİSTEMİ</strong> — İncelemek istediğiniz baca modülüne tıklayın</div>
-</header>
-<div class="wrap" id="mw">
-  <div class="hint"><span>● Bir modül seçerek ilgili sayfayı açın</span></div>
-  <div class="row" data-p="hakkimizda" onclick="opn('hakkimizda',this)">
-    <div class="cell"><div class="card l"><div class="t1">HAKKIMIZDA</div><div class="s1">20 Yıllık Tecrübe & Mühendislik</div></div></div>
-    <div class="cell mid"><svg viewBox="0 0 240 118"><polygon points="24,14 216,14 224,20 16,20" fill="#eef3f8" stroke="#475569"/><rect x="16" y="20" width="208" height="9" rx="1.5" fill="#9aa4b0" stroke="#334155"/><rect x="44" y="29" width="8" height="36" fill="#cbd3dd" stroke="#334155"/><rect x="188" y="29" width="8" height="36" fill="#cbd3dd" stroke="#334155"/><polygon points="36,34 204,34 209,40 31,40" fill="#e2e8f0" stroke="#334155"/><polygon points="36,45 204,45 209,51 31,51" fill="#e2e8f0" stroke="#334155"/><polygon points="36,56 204,56 209,62 31,62" fill="#e2e8f0" stroke="#334155"/><rect x="66" y="65" width="108" height="36" fill="#9aa4b0" stroke="#334155"/><ellipse cx="120" cy="101" rx="54" ry="6" fill="#8893a0" stroke="#334155"/><rect x="63" y="88" width="114" height="7" rx="2" fill="#f1f5f9" stroke="#1e293b"/></svg></div>
-    <div class="cell"><div class="card r"><div class="t2">DÜZ TEPE PANJUR & YAĞMUR ŞAPKASI</div><div class="s2">1. Modül — 920x920 mm / Özel İmalat</div></div></div>
-  </div>
-  <div class="row" data-p="urunlerimiz" onclick="opn('urunlerimiz',this)">
-    <div class="cell"><div class="card l"><div class="t2">ÇİFT CİDARLI TAŞYÜNÜ İZOLASYONLU BORU</div><div class="s2">2. Modül — AISI 316L / 304 Paslanmaz</div></div></div>
-    <div class="cell mid"><svg viewBox="0 0 240 118"><path d="M66,14 L66,100 A54,7 0 0,0 174,100 L174,14 Z" fill="#9aa4b0" stroke="#334155"/><ellipse cx="120" cy="14" rx="54" ry="7" fill="#cbd5e1" stroke="#334155"/><ellipse cx="120" cy="14" rx="46" ry="5.5" fill="#d8c37c" stroke="#78683a"/><ellipse cx="120" cy="14" rx="34" ry="4" fill="#475569" stroke="#1e293b"/><rect x="120" y="23" width="38" height="68" fill="#d8c37c" stroke="#5c4d22"/><rect x="120" y="23" width="16" height="68" fill="#475569" stroke="#334155"/><rect x="63" y="18" width="114" height="6.5" rx="2" fill="#f1f5f9" stroke="#1e293b"/><rect x="63" y="91" width="114" height="6.5" rx="2" fill="#f1f5f9" stroke="#1e293b"/></svg></div>
-    <div class="cell"><div class="card r"><div class="t1">ÜRÜNLERİMİZ</div><div class="s1">Tek / Çift Cidar, Kaskad & Şaft Şapkaları</div></div></div>
-  </div>
-  <div class="row" data-p="belgeler" onclick="opn('belgeler',this)">
-    <div class="cell"><div class="card l"><div class="t1">PROJELER & BELGELER</div><div class="s1">CE Sertifikaları & UBKS Onaylı Çözümler</div></div></div>
-    <div class="cell mid"><svg viewBox="0 0 240 118"><path d="M74,12 L176,12 L176,36 L154,78 L154,102 L52,102 L52,78 L74,36 Z" fill="#9aa4b0" stroke="#334155"/><ellipse cx="125" cy="12" rx="51" ry="6" fill="#475569" stroke="#334155"/><ellipse cx="103" cy="102" rx="51" ry="6" fill="#8893a0" stroke="#334155"/><path d="M74,36 Q125,42 176,36" fill="none" stroke="#334155" stroke-width="1.5"/><path d="M52,78 Q103,84 154,78" fill="none" stroke="#334155" stroke-width="1.5"/><rect x="71" y="15" width="108" height="6.5" rx="2" fill="#f1f5f9" stroke="#1e293b"/><rect x="49" y="91" width="108" height="6.5" rx="2" fill="#f1f5f9" stroke="#1e293b"/></svg></div>
-    <div class="cell"><div class="card r"><div class="t2">45° S-OFSET DİRSEK & KELEPÇE GRUBU</div><div class="s2">3. Modül — Gaz Sızdırmaz Kenet Sistemi</div></div></div>
-  </div>
-  <div class="row" data-p="teklif" onclick="opn('teklif',this)">
-    <div class="cell"><div class="card l"><div class="t2">TEMİZLEME KAPAKLI & DRENAJLI T-MODÜL</div><div class="s2">4. Modül — Yoğuşma Tahliye & Kontrol</div></div></div>
-    <div class="cell mid"><svg viewBox="0 0 240 118"><path d="M68,10 L68,96 A48,6 0 0,0 164,96 L164,10 Z" fill="#9aa4b0" stroke="#334155"/><ellipse cx="116" cy="10" rx="48" ry="6" fill="#475569" stroke="#334155"/><rect x="148" y="32" width="54" height="46" fill="#9aa4b0" stroke="#334155"/><ellipse cx="202" cy="55" rx="6" ry="23" fill="#cbd5e1" stroke="#334155"/><rect x="82" y="37" width="46" height="38" rx="3" fill="#e2e8f0" stroke="#1e293b"/><path d="M116,102 L116,110 L128,110" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/></svg></div>
-    <div class="cell"><div class="card r"><div class="t1">TEKLİF AL</div><div class="s1">Online Proje Keşif & Fiyat Talebi</div></div></div>
-  </div>
-  <div class="row" data-p="iletisim" onclick="opn('iletisim',this)">
-    <div class="cell"><div class="card l"><div class="t1">İLETİŞİM</div><div class="s1">Yenal & Tuğba Zaloğlu — Ankara</div></div></div>
-    <div class="cell mid"><svg viewBox="0 0 240 108"><rect x="74" y="22" width="9" height="58" fill="#64748b" stroke="#334155"/><rect x="157" y="22" width="9" height="58" fill="#64748b" stroke="#334155"/><polygon points="56,14 184,14 196,24 44,24" fill="#dbe3ec" stroke="#334155"/><ellipse cx="120" cy="18" rx="44" ry="5" fill="#475569" stroke="#1e293b"/><rect x="44" y="24" width="152" height="8" rx="1.5" fill="#9aa4b0" stroke="#334155"/><rect x="52" y="32" width="13" height="60" fill="#9aa4b0" stroke="#334155"/><rect x="175" y="32" width="13" height="60" fill="#9aa4b0" stroke="#334155"/><rect x="65" y="70" width="110" height="7" fill="#cbd5e1" stroke="#334155"/></svg></div>
-    <div class="cell"><div class="card r"><div class="t2">ZEMİN TAŞIMA SEHPASI & KONSOL</div><div class="s2">5. Modül — Ağır Hizmet Taşıyıcı Kaide</div></div></div>
-  </div>
-</div>
-<div class="modal" id="mbx" onclick="if(event.target===this)cls()">
-  <div class="mbox">
-    <div class="mh">
-      <div><div class="mt" id="mTag"></div><h2 class="mtt" id="mTtl"></h2></div>
-      <button class="bc" onclick="cls()">← Modüler Sisteme Dön</button>
+
+  <!-- Arka Plan Bulanık ZAL Filigranı -->
+  <img src="favicon.png" alt="ZAL Filigran" class="watermark" />
+
+  <!-- Üst Başlık & Kesintisiz ZALINOX Logosu -->
+  <header>
+    <div class="logo-link" onclick="closeModal()">
+      <img src="logo.jpg" alt="ZALINOX Paslanmaz Çelik Baca ve Endüstriyel Çözümler" />
     </div>
-    <div class="mb" id="mBdy"></div>
+    <div class="subbar"><strong>MODÜLER ETKİLEŞİMLİ BACA SİSTEMİ</strong> — İncelemek istediğiniz baca modülüne tıklayın</div>
+  </header>
+
+  <main class="stage">
+    <div class="hint"><span>● Bir baca modülü veya menü kartı seçerek ilgili sayfayı açın</span></div>
+
+    <div class="assembly" id="assembly">
+      <!-- SOL SÜTUN: 1, 3 ve 5. MODÜLLER -->
+      <div class="col-cards">
+        <div class="card left" data-p="hakkimizda" onclick="openModal('hakkimizda')">
+          <div class="mod-tag">1. Modül — Düz Tepe Şapka</div>
+          <div class="title">HAKKIMIZDA</div>
+          <div class="sub">20 Yıllık Tecrübe & Mühendislik</div>
+        </div>
+
+        <div class="card spacer"><div class="title">-</div></div>
+
+        <div class="card left" data-p="belgeler" onclick="openModal('belgeler')">
+          <div class="mod-tag">3. Modül — 45° S-Ofset Dirsek</div>
+          <div class="title">PROJELER & BELGELER</div>
+          <div class="sub">CE Sertifikaları & UBKS Onayları</div>
+        </div>
+
+        <div class="card spacer"><div class="title">-</div></div>
+
+        <div class="card left" data-p="iletisim" onclick="openModal('iletisim')">
+          <div class="mod-tag">5. Modül — Zemin Taşıma Sehpası</div>
+          <div class="title">İLETİŞİM</div>
+          <div class="sub">Yenal & Tuğba Zaloğlu — Ankara</div>
+        </div>
+      </div>
+
+      <!-- ORTA SÜTUN: GERÇEKÇİ 3B BACA GÖRSELİ & TIKLANABİLİR MODÜLLER -->
+      <div class="chimney-visual">
+        <img src="baca.jpg" alt="ZALINOX Modüler Paslanmaz Çelik Baca Sistemi" />
+        <div class="hotspot hs-1" title="1. Modül: Hakkımızda" onclick="openModal('hakkimizda')"></div>
+        <div class="hotspot hs-2" title="2. Modül: Ürünlerimiz" onclick="openModal('urunlerimiz')"></div>
+        <div class="hotspot hs-3" title="3. Modül: Projeler & Belgeler" onclick="openModal('belgeler')"></div>
+        <div class="hotspot hs-4" title="4. Modül: Teklif Al" onclick="openModal('teklif')"></div>
+        <div class="hotspot hs-5" title="5. Modül: İletişim" onclick="openModal('iletisim')"></div>
+      </div>
+
+      <!-- SAĞ SÜTUN: 2 ve 4. MODÜLLER -->
+      <div class="col-cards">
+        <div class="card spacer"><div class="title">-</div></div>
+
+        <div class="card right" data-p="urunlerimiz" onclick="openModal('urunlerimiz')">
+          <div class="mod-tag">2. Modül — İzolasyonlu Boru</div>
+          <div class="title">ÜRÜNLERİMİZ</div>
+          <div class="sub">Tek / Çift Cidar, Kaskad & Şaft Şapkaları</div>
+        </div>
+
+        <div class="card spacer"><div class="title">-</div></div>
+
+        <div class="card right" data-p="teklif" onclick="openModal('teklif')">
+          <div class="mod-tag">4. Modül — Drenajlı T-Modül</div>
+          <div class="title">TEKLİF AL</div>
+          <div class="sub">Online Proje Keşif & Fiyat Formu</div>
+        </div>
+
+        <div class="card spacer"><div class="title">-</div></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Açılır İçerik Penceresi -->
+  <div class="modal" id="modalBox" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="m-head">
+        <div>
+          <div class="m-tag" id="mTag"></div>
+          <h2 class="m-title" id="mTitle"></h2>
+        </div>
+        <button class="btn-close" onclick="closeModal()">← Modüler Sisteme Dön</button>
+      </div>
+      <div class="m-body" id="mBody"></div>
+    </div>
   </div>
-</div>
-<script>
-var D={
-hakkimizda:{t:"1. MODÜL — DÜZ TEPE ŞAPKA",h:"Hakkımızda | ZALINOX®",b:'<h3>20 Yıllık Sektör Tecrübesiyle Mühendislik ve Üretim Gücü</h3><p><strong>ZALINOX® Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, 20 yılı aşkın saha ve imalat deneyimiyle konut projelerinden ticari yapılara, sanayi tesislerinden enerji merkezlerine kadar geniş bir alanda güvenilir baca ve havalandırma çözümleri sunmaktadır.</p><h3>Ankara Merkezli Üretim, Türkiye Geneli Uygulama</h3><p>Ankara\'daki üretim ve operasyon merkezimizde, modern lazer kesim ve hassas abkant büküm teknolojileriyle <strong>AISI 316L</strong> ve <strong>AISI 304</strong> kalite paslanmaz çelik modüler baca sistemleri, panjurlu şaft şapkaları, susturucular ve projeye özel endüstriyel metal imalatları gerçekleştiriyoruz.</p><div class="g"><div class="bx"><h4>Standartlara Tam Uyum</h4><p>EN 1856-1 / EN 1856-2 normlarına uygun gaz sızdırmazlık, ısı yalıtımı ve çekiş hesaplarıyla anahtar teslim projelendirme.</p></div><div class="bx"><h4>Yetkin Saha & Denetim Kadrosu</h4><p>MYK belgeli montaj ve kontrol ekibimizle UBKS kayıtları, sızdırmazlık testleri ve periyodik baca kontrollerinde eksiksiz teknik destek.</p></div></div>'},
-urunlerimiz:{t:"2. MODÜL — İZOLASYONLU GÖVDE",h:"Ürünlerimiz & Baca Sistemleri",b:'<p>Doğalgaz, sıvı yakıt, katı yakıt, jeneratör ve endüstriyel proses hatlarına uygun modüler baca gruplarımız:</p><div class="g"><div class="bx"><h4>Çift Cidarlı İzolasyonlu Bacalar</h4><p>AISI 316L iç cidar, yüksek yoğunluklu taşyünü yalıtım (30–50 mm) ve AISI 304 dış cidar ile dış cephe ve merkezi sistem uygulamaları (Ø100–Ø1200 mm).</p></div><div class="bx"><h4>Tek Cidarlı & Kaskad Sistemler</h4><p>Şaft içi uygulamalar ve yoğuşmalı kazan kaskad bağlantıları için pozitif basınç (P1/H1) dayanımlı silikon contalı modüller.</p></div><div class="bx"><h4>Panjurlu Şaft & Baca Şapkaları</h4><p>920x920 mm ve projeye özel ölçülerde, düz tepe veya zarf bükümlü, yağmur ve rüzgâr korumalı galvaniz / paslanmaz şapkalar.</p></div><div class="bx"><h4>Jeneratör & Endüstriyel Egzoz</h4><p>Yüksek sıcaklık ve titreşime dayanıklı kompansatörlü, flanşlı ve susturuculu özel üretim baca hatları.</p></div></div>'},
-belgeler:{t:"3. MODÜL — 45° S-OFSET DİRSEK",h:"Projeler, Sertifikalar & UBKS",b:'<p>Tüm baca imalat ve montaj süreçlerimiz ulusal ve uluslararası denetim kriterlerine uygun olarak belgelendirilmektedir.</p><div class="g"><div class="bx"><h4>CE & EN 1856 Uygunluk</h4><p>Sıcaklık, basınç, yoğuşma direnci (W) ve korozyon dayanımı (V2) testlerinden onaylı ürün sertifikasyonu.</p></div><div class="bx"><h4>UBKS & MYK Yetkili Uygulama</h4><p>Ulusal Baca Kontrol Sistemi (UBKS) kayıtları, sızdırmazlık testleri ve MYK Seviye 3/4 belgeli uzman kadro ile kontrol.</p></div></div>'},
-teklif:{t:"4. MODÜL — DRENAJLI T-MODÜL",h:"Hızlı Proje & Teklif Talebi",b:'<p>Projenize ait baca çapı, metre bilgisi veya özel şapka ölçülerini iletin; mühendislik ekibimiz aynı gün dönüş yapsın.</p><form class="fg" onsubmit="goW(event)"><input id="q1" placeholder="Adınız Soyadınız / Firma" required><input id="q2" placeholder="Telefon Numaranız" required><select id="q3"><option>Çift Cidarlı Paslanmaz Baca</option><option>Tek Cidarlı / Kaskad Baca</option><option>Panjurlu Baca / Şaft Şapkası</option><option>Jeneratör / Endüstriyel Baca</option></select><input id="q4" placeholder="Çap / Ölçü (Örn: Ø250 - 12m)"><textarea id="q5" placeholder="Proje detayları veya notunuz..."></textarea><button type="submit" class="bw">WhatsApp ile Hızlı Teklif Gönder</button></form>'},
-iletisim:{t:"5. MODÜL — ZEMİN TAŞIMA SEHPASI",h:"İletişim Bilgileri",b:'<p>Proje keşif, teknik danışmanlık ve siparişleriniz için doğrudan yetkililerimize ulaşabilirsiniz.</p><div class="g"><div class="bx"><h4>Yenal Zaloğlu</h4><p>Genel Müdür</p><a class="cl" href="tel:+905357002223">📞 0535 700 22 23</a><br><a class="cl" href="mailto:yenal@zalinox.com">✉️ yenal@zalinox.com</a></div><div class="bx"><h4>Tuğba Zaloğlu</h4><p>Satış & Proje Koordinasyonu</p><a class="cl" href="tel:+905550936694">📞 0555 093 66 94</a><br><a class="cl" href="mailto:tugba@zalinox.com">✉️ tugba@zalinox.com</a><br><a class="cl" href="mailto:satis@zalinox.com">✉️ satis@zalinox.com</a></div></div><div class="bx" style="margin-top:12px"><h4>Kurumsal İletişim — Ankara</h4><p>Genel E-Posta: <strong>info@zalinox.com</strong> | Muhasebe: <strong>muhasebe@zalinox.com</strong></p></div>'}
-};
-function opn(k,el){
-var w=document.getElementById('mw'),m=document.getElementById('mbx'),r=document.querySelectorAll('.row');
-for(var i=0;i<r.length;i++)r[i].classList.remove('act');
-el.classList.add('act');w.classList.add('dim');w.classList.remove('hak');m.classList.remove('hmode');
-if(k==='hakkimizda'){w.classList.add('hak');m.classList.add('hmode');}
-document.getElementById('mTag').textContent=D[k].t;
-document.getElementById('mTtl').textContent=D[k].h;
-document.getElementById('mBdy').innerHTML=D[k].b;
-setTimeout(function(){m.classList.add('show');},k==='hakkimizda'?220:120);
-}
-function cls(){
-var w=document.getElementById('mw'),m=document.getElementById('mbx'),r=document.querySelectorAll('.row');
-m.classList.remove('show','hmode');w.classList.remove('dim','hak');
-for(var i=0;i<r.length;i++)r[i].classList.remove('act');
-}
-function goW(e){
-e.preventDefault();
-var txt='Merhaba ZALINOX, web sitenizden teklif talebi:\nAd/Firma:
-'+document.getElementById('q1').value+'\nTel: '+document.getElementById('q2').value+'\nSistem: '+document.getElementById('q3').value+'\nÖlçü: '+document.getElementById('q4').value+'\nNot: '+document.getElementById('q5').value;
-window.open('https://wa.me/905357002223?text='+encodeURIComponent(txt),'_blank');
-}
-</script>
+
+  <script>
+    var contentData = {
+      hakkimizda: {
+        tag: "1. MODÜL — DÜZ TEPE PANJUR & YAĞMUR ŞAPKASI",
+        title: "Hakkımızda | ZALINOX®",
+        html: '<div class="stagger" style="animation-delay:0.06s"><h3>20 Yıllık Sektör Tecrübesiyle Mühendislik ve Üretim Gücü</h3><p><strong>ZALINOX® Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, 20 yılı aşkın saha ve imalat deneyimiyle konut projelerinden ticari yapılara, sanayi tesislerinden enerji merkezlerine kadar geniş bir alanda güvenilir baca ve havalandırma çözümleri sunmaktadır.</p></div>' +
+              '<div class="stagger" style="animation-delay:0.18s"><h3>Ankara Merkezli Üretim, Türkiye Geneli Uygulama</h3><p>Ankara\'daki üretim ve operasyon merkezimizde, modern lazer kesim ve hassas abkant büküm teknolojileriyle <strong>AISI 316L</strong> ve <strong>AISI 304</strong> kalite paslanmaz çelik modüler baca sistemleri, panjurlu şaft şapkaları, susturucular ve projeye özel endüstriyel metal imalatları gerçekleştiriyoruz.</p></div>' +
+              '<div class="grid stagger" style="animation-delay:0.30s"><div class="box"><h4>Standartlara Tam Uyum</h4><p>EN 1856-1 / EN 1856-2 normlarına uygun gaz sızdırmazlık, ısı yalıtımı ve çekiş hesaplarıyla anahtar teslim projelendirme.</p></div><div class="box"><h4>Yetkin Saha & Denetim Kadrosu</h4><p>MYK belgeli montaj ve kontrol ekibimizle UBKS kayıtları, sızdırmazlık testleri ve periyodik baca kontrollerinde eksiksiz teknik destek.</p></div></div>'
+      },
+      urunlerimiz: {
+        tag: "2. MODÜL — ÇİFT CİDARLI TAŞYÜNÜ İZOLASYONLU BORU",
+        title: "Ürünlerimiz & Baca Sistemleri",
+        html: '<p>Doğalgaz, sıvı yakıt, katı yakıt, jeneratör ve endüstriyel proses hatlarına uygun modüler baca gruplarımız:</p><div class="grid"><div class="box"><h4>Çift Cidarlı İzolasyonlu Bacalar</h4><p>AISI 316L iç cidar, yüksek yoğunluklu taşyünü yalıtım (30–50 mm) ve AISI 304 dış cidar ile dış cephe ve merkezi sistem uygulamaları (Ø100–Ø1200 mm).</p></div><div class="box"><h4>Tek Cidarlı & Kaskad Sistemler</h4><p>Şaft içi uygulamalar ve yoğuşmalı kazan kaskad bağlantıları için pozitif basınç (P1/H1) dayanımlı silikon contalı modüller.</p></div><div class="box"><h4>Panjurlu Şaft & Baca Şapkaları</h4><p>920x920 mm ve projeye özel ölçülerde, düz tepe veya zarf bükümlü, yağmur ve rüzgâr korumalı galvaniz / paslanmaz şapkalar.</p></div><div class="box"><h4>Jeneratör & Endüstriyel Egzoz</h4><p>Yüksek sıcaklık ve titreşime dayanıklı kompansatörlü, flanşlı ve susturuculu özel üretim baca hatları.</p></div></div>'
+      },
+      belgeler: {
+        tag: "3. MODÜL — 45° S-OFSET DİRSEK & KELEPÇE GRUBU",
+        title: "Projeler, Sertifikalar & UBKS",
+        html: '<p>Tüm baca imalat ve montaj süreçlerimiz ulusal ve uluslararası denetim kriterlerine uygun olarak belgelendirilmektedir.</p><div class="grid"><div class="box"><h4>CE & EN 1856 Uygunluk</h4><p>Sıcaklık, basınç, yoğuşma direnci (W) ve korozyon dayanımı (V2) testlerinden onaylı ürün sertifikasyonu.</p></div><div class="box"><h4>UBKS & MYK Yetkili Uygulama</h4><p>Ulusal Baca Kontrol Sistemi (UBKS) kayıtları, sızdırmazlık testleri ve MYK Seviye 3/4 belgeli uzman kadro ile kontrol.</p></div></div>'
+      },
+      teklif: {
+        tag: "4. MODÜL — TEMİZLEME KAPAKLI & DRENAJLI T-MODÜL",
+        title: "Hızlı Proje & Teklif Talebi",
+        html: '<p>Projenize ait baca çapı, metre bilgisi veya özel şapka ölçülerini iletin; mühendislik ekibimiz aynı gün dönüş yapsın.</p><form class="form-grid" onsubmit="sendWA(event)"><input id="q1" placeholder="Adınız Soyadınız / Firma" required /><input id="q2" placeholder="Telefon Numaranız" required /><select id="q3"><option>Çift Cidarlı Paslanmaz Baca</option><option>Tek Cidarlı / Kaskad Baca</option><option>Panjurlu Baca / Şaft Şapkası</option><option>Jeneratör / Endüstriyel Baca</option></select><input id="q4" placeholder="Çap / Ölçü (Örn: Ø250 - 12m)" /><textarea id="q5" placeholder="Proje detayları veya notunuz..."></textarea><button type="submit" class="btn-wa">WhatsApp ile Hızlı Teklif Gönder</button></form>'
+      },
+      iletisim: {
+        tag: "5. MODÜL — ZEMİN TAŞIMA SEHPASI & KONSOL",
+        title: "İletişim Bilgileri",
+        html: '<p>Proje keşif, teknik danışmanlık ve siparişleriniz için doğrudan yetkililerimize ulaşabilirsiniz.</p><div class="grid"><div class="box"><h4>Yenal Zaloğlu</h4><p>Genel Müdür</p><a class="clink" href="tel:+905357002223">📞 0535 700 22 23</a><br/><a class="clink" href="mailto:yenal@zalinox.com">✉️ yenal@zalinox.com</a></div><div class="box"><h4>Tuğba Zaloğlu</h4><p>Satış & Proje Koordinasyonu</p><a class="clink" href="tel:+905550936694">📞 0555 093 66 94</a><br/><a class="clink" href="mailto:tugba@zalinox.com">✉️ tugba@zalinox.com</a><br/><a class="clink" href="mailto:satis@zalinox.com">✉️ satis@zalinox.com</a></div></div><div class="box" style="margin-top:12px;"><h4>Kurumsal İletişim — Ankara</h4><p>Genel E-Posta: <strong>info@zalinox.com</strong> | Muhasebe: <strong>muhasebe@zalinox.com</strong></p></div>'
+      }
+    };
+
+    function openModal(key) {
+      var asm = document.getElementById('assembly');
+      var modal = document.getElementById('modalBox');
+      var cards = document.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('active-card');
+        if (cards[i].getAttribute('data-p') === key) {
+          cards[i].classList.add('active-card');
+        }
+      }
+      asm.classList.add('dimmed');
+      asm.classList.remove('hak-active');
+      modal.classList.remove('hak-mode');
+      document.body.classList.remove('hak-open');
+
+      if (key === 'hakkimizda') {
+        asm.classList.add('hak-active');
+        modal.classList.add('hak-mode');
+        document.body.classList.add('hak-open');
+      }
+
+      document.getElementById('mTag').textContent = contentData[key].tag;
+      document.getElementById('mTitle').textContent = contentData[key].title;
+      document.getElementById('mBdy').innerHTML = contentData[key].html;
+
+      setTimeout(function() {
+        modal.classList.add('show');
+      }, key === 'hakkimizda' ? 240 : 120);
+    }
+
+    function closeModal() {
+      var asm = document.getElementById('assembly');
+      var modal = document.getElementById('modalBox');
+      modal.classList.remove('show', 'hak-mode');
+      asm.classList.remove('dimmed', 'hak-active');
+      document.body.classList.remove('hak-open');
+      var cards = document.querySelectorAll('.card');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('active-card');
+      }
+    }
+
+    function sendWA(e) {
+      e.preventDefault();
+      var txt = 'Merhaba ZALINOX, web sitenizden teklif talebi:\nAd/Firma: ' + document.getElementById('q1').value +
+                '\nTel: ' + document.getElementById('q2').value +
+                '\nSistem: ' + document.getElementById('q3').value +
+                '\nÖlçü: ' + document.getElementById('q4').value +
+                '\nNot: ' + document.getElementById('q5').value;
+      window.open('https://wa.me/905357002223?text=' + encodeURIComponent(txt), '_blank');
+    }
+  </script>
 </body>
 </html>
