@@ -9,7 +9,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #e6f1fe 0%, #f4f9ff 55%, #e8f2fe 100%);
+      background: linear-gradient(180deg, #e6f1fe 0%, #f5faff 55%, #e8f2fe 100%);
       color: #1a2433;
       min-height: 100vh;
       overflow-x: hidden;
@@ -24,32 +24,24 @@
       transform: translate(-50%, -50%);
       width: 78%;
       max-width: 900px;
-      opacity: 0.18;
+      opacity: 0.17;
       filter: blur(3px);
       pointer-events: none;
       z-index: 0;
-      transition: all 0.55s ease;
-    }
-    body.hak-active .watermark {
-      opacity: 0.10;
-      transform: translate(-50%, -44%) scale(1.1);
     }
 
     /* Üst Header & Logo */
     header {
       position: relative;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-bottom: 1px solid #cfe0f5;
       text-align: center;
       padding: 8px 16px;
     }
-    .logo-wrap {
-      display: inline-block;
-      cursor: pointer;
-    }
+    .logo-wrap { display: inline-block; cursor: pointer; }
     .logo-wrap img {
-      height: 105px;
+      height: 100px;
       width: auto;
       max-width: 88vw;
       display: block;
@@ -66,170 +58,145 @@
     .stage {
       position: relative;
       z-index: 5;
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 16px 32px;
+      padding: 14px 16px 32px;
     }
-    .hint {
-      text-align: center;
+
+    /* Üst Menü Şeridi (Şapka: Hakkımızda ve Altında Sırayla Ürünlerimiz, Referanslarımız, İletişim) */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .hint span {
-      display: inline-block;
+    .nav-pill {
       background: #ffffff;
-      border: 1px solid #c6dcf7;
+      border: 1.5px solid #c6dcf7;
       color: #0a2540;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 16px;
-      border-radius: 20px;
-      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.06);
-    }
-
-    /* 3 Sütunlu Baca & Menü Düzeni */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 250px 1fr;
-      gap: 16px;
-      align-items: center;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .side-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 430px;
-      gap: 14px;
-    }
-    .menu-btn {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1.5px solid #cfe0f5;
-      border-radius: 12px;
-      padding: 12px 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 35, 60, 0.05);
-      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(10, 37, 64, 0.06);
+      transition: all 0.25s ease;
     }
-    .menu-btn:hover {
-      border-color: #0077e6;
-      background: #ffffff;
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 22px rgba(0, 86, 179, 0.15);
-    }
-    .menu-btn.left { text-align: right; }
-    .menu-btn.right { text-align: left; }
-    .menu-btn.ghost { visibility: hidden; pointer-events: none; }
-    .m-title { font-size: 16px; font-weight: 800; color: #0a2540; }
-    .m-desc { font-size: 12px; color: #506176; margin-top: 2px; }
-
-    /* Dairesel Kesitli Çift Cidarlı Baca Görseli */
-    .chimney-center {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 430px;
-      transition: transform 0.55s ease;
-    }
-    .chimney-center img {
-      width: 100%;
-      max-height: 440px;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.55s ease, filter 0.4s ease;
-    }
-    .hs {
-      position: absolute;
-      left: 12%;
-      width: 76%;
-      height: 22%;
-      cursor: pointer;
-      border-radius: 10px;
-      transition: box-shadow 0.25s ease;
-    }
-    .hs:hover { box-shadow: 0 0 0 2px rgba(0, 119, 230, 0.45); }
-    .hs-hak { top: 2%; }
-    .hs-urn { top: 26%; }
-    .hs-ref { top: 50%; }
-    .hs-ile { top: 74%; }
-
-    /* Hakkımızda Özel Geçiş Durumu */
-    .layout.dim .menu-btn:not(.picked) {
-      opacity: 0;
-      transform: translateY(20px) scale(0.94);
-      pointer-events: none;
-    }
-    .layout.hak-mode .chimney-center img {
-      transform: translateY(-18px) scale(1.06);
-      filter: drop-shadow(0 14px 24px rgba(0, 86, 179, 0.28));
-    }
-    .layout.hak-mode .menu-btn[data-sec="hakkimizda"] {
-      transform: translateY(-10px) scale(1.05);
-      border-color: #0056b3;
-      background: #ffffff;
-    }
-
-    /* Açılır Pencere */
-    .drawer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(10, 37, 64, 0.42);
-      padding: 20px;
-      overflow-y: auto;
-    }
-    .drawer.open { display: block; }
-    .drawer-box {
-      background: #ffffff;
-      max-width: 800px;
-      margin: 40px auto;
-      border-radius: 16px;
-      border: 1px solid #cfe0f5;
-      padding: 24px 28px;
-      box-shadow: 0 24px 60px rgba(10, 37, 64, 0.25);
-      animation: panelIn 0.4s ease;
-    }
-    .drawer.hak-drawer .drawer-box {
-      margin-top: 145px;
-      border-top: 4px solid #0056b3;
-      animation: capUnfold 0.55s ease;
-    }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes capUnfold {
-      from { opacity: 0; transform: translateY(-24px) scaleY(0.84); }
-      to { opacity: 1; transform: translateY(0) scaleY(1); }
-    }
-
-    .d-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1.5px solid #e6effa;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-    .d-title { font-size: 22px; font-weight: 800; color: #0a2540; }
-    .d-close {
+    .nav-pill:hover, .nav-pill.active {
       background: #0a2540;
       color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
+      border-color: #0a2540;
+      transform: translateY(-1px);
+    }
+
+    /* Gömülü Görsel Sahnesi (3 Aşamalı Geçiş Animasyonu) */
+    .anim-frame-wrap {
+      background: #ffffff;
+      border: 1.5px solid #cfe0f5;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(10, 37, 64, 0.12);
+    }
+    .anim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6effa;
+    }
+    .step-badge {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 800;
+      color: #0a2540;
+    }
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-btn {
+      background: #f0f6ff;
+      border: 1px solid #c6dcf7;
+      color: #0a2540;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-btn:hover, .step-btn.active {
+      background: #0056b3;
+      color: #ffffff;
+      border-color: #0056b3;
+    }
+
+    /* Gömülü Görsel & Dinamik Odak Geçişi */
+    .viewport {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
       cursor: pointer;
     }
-    .d-close:hover { background: #0056b3; }
+    .viewport img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
 
-    .d-body h3 { color: #0a2540; font-size: 16px; margin: 12px 0 6px; }
-    .d-body h3:first-child { margin-top: 0; }
-    .d-body p { line-height: 1.6; color: #334155; margin-bottom: 12px; font-size: 14.5px; }
+    /* Aşama 0: Tam 3'lü Mühendislik Akışı Görünümü */
+    .viewport.step-0 img {
+      transform: scale(1) translate(0%, 0%);
+      filter: brightness(1);
+    }
+    /* Aşama 1: 01. Seçim & Tıklama (Sol Panel Odak) */
+    .viewport.step-1 img {
+      transform: scale(1.24) translate(25%, 0%);
+      filter: brightness(1.04);
+    }
+    /* Aşama 2: 02. Mekanik Yükselme & Perde Geçiş (Orta Panel Odak) */
+    .viewport.step-2 img {
+      transform: scale(1.24) translate(0%, 0%);
+      filter: brightness(1.05);
+    }
+    /* Aşama 3: 03. Hakkımızda Panelinin Açılması (Sağ Panel Odak) */
+    .viewport.step-3 img {
+      transform: scale(1.24) translate(-25%, 0%);
+      filter: brightness(1.04);
+    }
+
+    /* Görsel Altındaki Kurumsal Özet & Diğer Menü İçerikleri */
+    .info-section {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #cfe0f5;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.06);
+    }
+    .info-section h2 {
+      color: #0a2540;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .info-section h3 {
+      color: #0a2540;
+      font-size: 16px;
+      margin: 12px 0 6px;
+    }
+    .info-section p {
+      line-height: 1.62;
+      color: #334155;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -254,94 +221,72 @@
     }
 
     @media (max-width: 768px) {
-      .logo-wrap img { height: 80px; }
-      .layout { grid-template-columns: 1fr; }
-      .side-col { min-height: auto; }
-      .menu-btn.ghost { display: none; }
-      .menu-btn.left, .menu-btn.right { text-align: center; }
-      .chimney-center { min-height: 300px; }
-      .chimney-center img { max-height: 300px; }
+      .logo-wrap img { height: 78px; }
+      .viewport.step-1 img,
+      .viewport.step-2 img,
+      .viewport.step-3 img {
+        transform: scale(1.08) translate(0%, 0%);
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Arka Plan ZAL Filigranı -->
   <img src="favicon.png" alt="ZAL Filigran" class="watermark" />
 
-  <!-- Üst Logo -->
   <header>
-    <div class="logo-wrap" onclick="closeSec()">
+    <div class="logo-wrap" onclick="showTab('hakkimizda')">
       <img src="logo.jpg" alt="ZALINOX Paslanmaz Çelik Baca ve Endüstriyel Çözümler" />
     </div>
     <div class="subbar"><strong>ZALINOX®</strong> — Dairesel Çift Cidarlı Paslanmaz Çelik Baca Sistemleri</div>
   </header>
 
   <main class="stage">
-    <div class="hint"><span>● Şapka (Hakkımızda) ve altındaki menüleri seçerek inceleyin</span></div>
+    <!-- Şapka: Hakkımızda ve Altında Sırayla Ürünlerimiz, Referanslarımız, İletişim -->
+    <nav class="top-nav">
+      <button class="nav-pill active" id="tab-hakkimizda" onclick="showTab('hakkimizda')">HAKKIMIZDA (Şapka)</button>
+      <button class="nav-pill" id="tab-urunlerimiz" onclick="showTab('urunlerimiz')">ÜRÜNLERİMİZ</button>
+      <button class="nav-pill" id="tab-referanslarimiz" onclick="showTab('referanslarimiz')">REFERANSLARIMIZ</button>
+      <button class="nav-pill" id="tab-iletisim" onclick="showTab('iletisim')">İLETİŞİM</button>
+    </nav>
 
-    <div class="layout" id="layoutBox">
-      <!-- Sol Sütun: Hakkımızda (Şapka) ve Referanslarımız -->
-      <div class="side-col">
-        <div class="menu-btn left" data-sec="hakkimizda" onclick="openSec('hakkimizda')">
-          <div class="m-title">HAKKIMIZDA</div>
-          <div class="m-desc">20 Yıllık Tecrübe & Ankara Üretim Gücü</div>
-        </div>
-
-        <div class="menu-btn ghost"><div class="m-title">-</div></div>
-
-        <div class="menu-btn left" data-sec="referanslarimiz" onclick="openSec('referanslarimiz')">
-          <div class="m-title">REFERANSLARIMIZ</div>
-          <div class="m-desc">Projeler, CE & UBKS Uygunluk</div>
-        </div>
-
-        <div class="menu-btn ghost"><div class="m-title">-</div></div>
-      </div>
-
-      <!-- Orta Sütun: Dairesel Çift Cidarlı Baca Görseli -->
-      <div class="chimney-center">
-        <img src="baca.jpg" alt="Dairesel Çift Cidarlı Paslanmaz Çelik Baca" />
-        <div class="hs hs-hak" title="Hakkımızda" onclick="openSec('hakkimizda')"></div>
-        <div class="hs hs-urn" title="Ürünlerimiz" onclick="openSec('urunlerimiz')"></div>
-        <div class="hs hs-ref" title="Referanslarımız" onclick="openSec('referanslarimiz')"></div>
-        <div class="hs hs-ile" title="İletişim" onclick="openSec('iletisim')"></div>
-      </div>
-
-      <!-- Sağ Sütun: Ürünlerimiz ve İletişim -->
-      <div class="side-col">
-        <div class="menu-btn ghost"><div class="m-title">-</div></div>
-
-        <div class="menu-btn right" data-sec="urunlerimiz" onclick="openSec('urunlerimiz')">
-          <div class="m-title">ÜRÜNLERİMİZ</div>
-          <div class="m-desc">Çift Cidarlı Dairesel Baca Sistemleri</div>
-        </div>
-
-        <div class="menu-btn ghost"><div class="m-title">-</div></div>
-
-        <div class="menu-btn right" data-sec="iletisim" onclick="openSec('iletisim')">
-          <div class="m-title">İLETİŞİM</div>
-          <div class="m-desc">Yenal & Tuğba Zaloğlu — Ankara</div>
+    <!-- Gömülü 3 Aşamalı Mühendislik Geçiş Görseli -->
+    <section class="anim-frame-wrap">
+      <div class="anim-toolbar">
+        <div class="step-badge" id="stepLabel">01. SEÇİM & TIKLAMA → 02. MEKANİK YÜKSELME → 03. HAKKIMIZDA PANELİ</div>
+        <div class="step-controls">
+          <button class="step-btn active" id="btn-s0" onclick="setStep(0)">Tam Akış</button>
+          <button class="step-btn" id="btn-s1" onclick="setStep(1)">01. Seçim & Tıklama</button>
+          <button class="step-btn" id="btn-s2" onclick="setStep(2)">02. Yükselme & Perde</button>
+          <button class="step-btn" id="btn-s3" onclick="setStep(3)">03. Hakkımızda Paneli</button>
+          <button class="step-btn" onclick="playSequence()">▶ Animasyonu Oynat</button>
         </div>
       </div>
-    </div>
+
+      <div class="viewport step-0" id="viewport" onclick="nextStep()">
+        <img src="hakkimizda-gecis.jpg" alt="ZALINOX Hakkımızda 1. Modül Özel Mühendislik Geçiş Animasyonu" />
+      </div>
+    </section>
+
+    <!-- Seçilen Menü İçeriği -->
+    <section class="info-section" id="infoSection"></section>
   </main>
 
-  <!-- İçerik Penceresi -->
-  <div class="drawer" id="drawer" onclick="if(event.target===this) closeSec()">
-    <div class="drawer-box">
-      <div class="d-head">
-        <h2 class="d-title" id="dTitle"></h2>
-        <button class="d-close" onclick="closeSec()">← Menüye Dön</button>
-      </div>
-      <div class="d-body" id="dBody"></div>
-    </div>
-  </div>
-
   <script>
-    var SECTIONS = {
+    var currentStep = 0;
+    var animTimer = null;
+
+    var stepTexts = [
+      "01. SEÇİM & TIKLAMA → 02. MEKANİK YÜKSELME → 03. HAKKIMIZDA PANELİ (Aşamaya tıklayın veya Oynat'a basın)",
+      "01. SEÇİM & TIKLAMA (CLICK) — Dairesel çift cidarlı şapka modülü seçimi",
+      "02. MEKANİK YÜKSELME & PERDE GEÇİŞ ANİMASYONU (TRANSITION) — Şapkanın yükselip perdeyi açması",
+      "03. HAKKIMIZDA PANELİNİN AÇILMASI (REVEAL) — Kurumsal panel ve 20 yıllık tecrübe sunumu"
+    ];
+
+    var tabs = {
       hakkimizda: {
-        title: "Hakkımızda | ZALINOX®",
-        body: '<h3>20 Yıllık Sektör Tecrübesiyle Mühendislik ve Üretim Gücü</h3>' +
+        html: '<h2>Hakkımızda | ZALINOX®</h2>' +
+              '<h3>20 Yıllık Sektör Tecrübesiyle Mühendislik ve Üretim Gücü</h3>' +
               '<p><strong>ZALINOX® Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, 20 yılı aşkın saha ve imalat deneyimiyle konut projelerinden ticari yapılara, sanayi tesislerinden enerji merkezlerine kadar geniş bir alanda güvenilir baca ve havalandırma çözümleri sunmaktadır.</p>' +
               '<h3>Ankara Merkezli Üretim, Türkiye Geneli Uygulama</h3>' +
               '<p>Ankara\'daki üretim ve operasyon merkezimizde, modern lazer kesim ve hassas abkant büküm teknolojileriyle <strong>AISI 316L</strong> ve <strong>AISI 304</strong> kalite paslanmaz çelik modüler baca sistemleri, panjurlu şaft şapkaları, susturucular ve projeye özel endüstriyel metal imalatları gerçekleştiriyoruz.</p>' +
@@ -349,22 +294,22 @@
               '<div class="box"><h4>Yetkin Saha & Denetim Kadrosu</h4><p>MYK belgeli montaj ve kontrol ekibimizle UBKS kayıtları, sızdırmazlık testleri ve periyodik baca kontrollerinde eksiksiz teknik destek.</p></div></div>'
       },
       urunlerimiz: {
-        title: "Ürünlerimiz | Dairesel Çift Cidarlı Baca Sistemleri",
-        body: '<p>Dairesel kesitli, AISI 316L iç cidar ve yüksek yoğunluklu taşyünü izolasyonlu paslanmaz çelik baca çözümlerimiz:</p>' +
-              '<div class="grid"><div class="box"><h4>Çift Cidarlı İzolasyonlu Bacalar</h4><p>AISI 316L iç cidar, 30–50 mm taşyünü yalıtım ve AISI 304 dış cidar ile merkezi ve endüstriyel kazan uygulamaları.</p></div>' +
-              '<div class="box"><h4>Tek Cidar & Kaskad Sistemler</h4><p>Yoğuşmalı kazan ve şaft içi hatlar için sızdırmaz modüler boru, dirsek ve T-parçalar.</p></div>' +
+        html: '<h2>Ürünlerimiz | Dairesel Çift Cidarlı Baca Sistemleri</h2>' +
+              '<p>Dairesel kesitli, AISI 316L iç cidar ve yüksek yoğunluklu taşyünü izolasyonlu paslanmaz çelik baca çözümlerimiz:</p>' +
+              '<div class="grid"><div class="box"><h4>Çift Cidarlı İzolasyonlu Bacalar</h4><p>AISI 316L iç cidar, yüksek yoğunluklu taşyünü yalıtım (30–50 mm) ve AISI 304 dış cidar ile dış cephe ve merkezi sistem uygulamaları.</p></div>' +
+              '<div class="box"><h4>Tek Cidar & Kaskad Sistemler</h4><p>Yoğuşmalı kazan ve şaft içi hatlar için sızdırmaz modüler boru, 45° S-ofset dirsek ve temizleme kapaklı T-modüller.</p></div>' +
               '<div class="box"><h4>Yağmur & Rüzgâr Şapkaları</h4><p>Dairesel baca çıkışları ve panjurlu şaft şapkaları ile baca çekişini koruyan özel imalatlar.</p></div>' +
-              '<div class="box"><h4>Jeneratör & Egzoz Hatları</h4><p>Yüksek sıcaklığa ve titreşime dayanıklı kompansatörlü ve susturuculu özel üretim baca sistemleri.</p></div></div>'
+              '<div class="box"><h4>Jeneratör & Kaide Sistemleri</h4><p>Yüksek sıcaklığa ve titreşime dayanıklı kompansatörlü, susturuculu ve zemin taşıma sehpalı özel üretim hatlar.</p></div></div>'
       },
       referanslarimiz: {
-        title: "Referanslarımız & Belgeler",
-        body: '<p>Tüm imalat ve saha uygulamalarımız ulusal ve uluslararası standartlara uygun olarak yürütülmektedir.</p>' +
-              '<div class="grid"><div class="box"><h4>CE & EN 1856 Standartları</h4><p>Gaz sızdırmazlık, ısıl dayanım ve korozyon kriterlerine uygun mühendislik ve imalat kalitesi.</p></div>' +
-              '<div class="box"><h4>UBKS & MYK Yetkinliği</h4><p>UBKS süreçleri, sızdırmazlık kontrolleri ve MYK belgeli kadro ile güvenilir saha teslimatı.</p></div></div>'
+        html: '<h2>Referanslarımız & Belgeler</h2>' +
+              '<p>Tüm baca imalat ve montaj süreçlerimiz ulusal ve uluslararası standartlara uygun olarak yürütülmektedir.</p>' +
+              '<div class="grid"><div class="box"><h4>CE & EN 1856 Uygunluk</h4><p>Gaz sızdırmazlık, ısıl dayanım, yoğuşma direnci ve korozyon dayanımı kriterlerine uygun mühendislik kalitesi.</p></div>' +
+              '<div class="box"><h4>UBKS & MYK Yetkinliği</h4><p>UBKS süreçleri, sızdırmazlık testleri ve MYK belgeli uzman kadro ile güvenilir saha teslimatı.</p></div></div>'
       },
       iletisim: {
-        title: "İletişim | ZALINOX® Ankara",
-        body: '<p>Proje keşif, teknik bilgi ve teklif talepleriniz için doğrudan iletişime geçebilirsiniz.</p>' +
+        html: '<h2>İletişim | ZALINOX® Ankara</h2>' +
+              '<p>Proje keşif, teknik danışmanlık ve teklif talepleriniz için doğrudan yetkililerimize ulaşabilirsiniz.</p>' +
               '<div class="grid"><div class="box"><h4>Yenal Zaloğlu</h4><p>Genel Müdür</p>' +
               '<a class="clink" href="tel:+905357002223">📞 0535 700 22 23</a><br/>' +
               '<a class="clink" href="mailto:yenal@zalinox.com">✉️ yenal@zalinox.com</a></div>' +
@@ -372,44 +317,57 @@
               '<a class="clink" href="tel:+905550936694">📞 0555 093 66 94</a><br/>' +
               '<a class="clink" href="mailto:tugba@zalinox.com">✉️ tugba@zalinox.com</a><br/>' +
               '<a class="clink" href="mailto:satis@zalinox.com">✉️ satis@zalinox.com</a></div></div>' +
-              '<div class="box" style="margin-top:12px;"><h4>Kurumsal İletişim</h4>' +
-              '<p>Genel: <strong>info@zalinox.com</strong> | Muhasebe: <strong>muhasebe@zalinox.com</strong></p></div>'
+              '<div class="box" style="margin-top:12px;"><h4>Kurumsal İletişim — Ankara</h4>' +
+              '<p>Genel E-Posta: <strong>info@zalinox.com</strong> | Muhasebe: <strong>muhasebe@zalinox.com</strong></p></div>'
       }
     };
 
-    function openSec(key) {
-      var layout = document.getElementById('layoutBox');
-      var drawer = document.getElementById('drawer');
-      var btns = document.querySelectorAll('.menu-btn');
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove('picked');
-        if (btns[i].getAttribute('data-sec') === key) btns[i].classList.add('picked');
+    function setStep(s) {
+      if (animTimer) { clearInterval(animTimer); animTimer = null; }
+      currentStep = s;
+      var vp = document.getElementById('viewport');
+      vp.className = 'viewport step-' + s;
+      document.getElementById('stepLabel').textContent = stepTexts[s];
+      for (var i = 0; i <= 3; i++) {
+        var b = document.getElementById('btn-s' + i);
+        if (b) b.classList.toggle('active', i === s);
       }
-      layout.classList.add('dim');
-      layout.classList.remove('hak-mode');
-      drawer.classList.remove('hak-drawer');
-      document.body.classList.remove('hak-active');
+    }
 
+    function nextStep() {
+      setStep((currentStep + 1) % 4);
+    }
+
+    function playSequence() {
+      if (animTimer) { clearInterval(animTimer); animTimer = null; }
+      var seq = [1, 2, 3, 0];
+      var idx = 0;
+      setStep(seq[idx]);
+      animTimer = setInterval(function() {
+        idx++;
+        if (idx >= seq.length) {
+          clearInterval(animTimer);
+          animTimer = null;
+          return;
+        }
+        setStep(seq[idx]);
+      }, 1500);
+    }
+
+    function showTab(key) {
+      var keys = ['hakkimizda', 'urunlerimiz', 'referanslarimiz', 'iletisim'];
+      for (var i = 0; i < keys.length; i++) {
+        document.getElementById('tab-' + keys[i]).classList.toggle('active', keys[i] === key);
+      }
+      document.getElementById('infoSection').innerHTML = tabs[key].html;
       if (key === 'hakkimizda') {
-        layout.classList.add('hak-mode');
-        drawer.classList.add('hak-drawer');
-        document.body.classList.add('hak-active');
+        playSequence();
+      } else {
+        setStep(0);
       }
-
-      document.getElementById('dTitle').textContent = SECTIONS[key].title;
-      document.getElementById('dBody').innerHTML = SECTIONS[key].body;
-      setTimeout(function() { drawer.classList.add('open'); }, key === 'hakkimizda' ? 220 : 120);
     }
 
-    function closeSec() {
-      var layout = document.getElementById('layoutBox');
-      var drawer = document.getElementById('drawer');
-      drawer.classList.remove('open', 'hak-drawer');
-      layout.classList.remove('dim', 'hak-mode');
-      document.body.classList.remove('hak-active');
-      var btns = document.querySelectorAll('.menu-btn');
-      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('picked');
-    }
+    document.getElementById('infoSection').innerHTML = tabs.hakkimizda.html;
   </script>
 </body>
 </html>
