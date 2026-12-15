@@ -21,59 +21,62 @@
       padding: 0;
     }
 
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #e8f2fe 0%, #f4f9ff 50%, #eaf3fe 100%);
-      color: var(--text-dark);
+    html, body {
+      width: 100%;
       min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #e6f1fe 0%, #f4f9ff 50%, #e8f2fe 100%);
+      color: var(--text-dark);
       overflow-x: hidden;
+    }
+
+    body {
       position: relative;
       display: flex;
       flex-direction: column;
     }
 
-    /* Arka Plan Belirgin Bulanık ZAL Filigranı */
+    /* Arka Plan Bulanık ZAL Filigranı */
     .watermark-bg {
       position: fixed;
       top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(80vw, 920px);
+      width: 78%;
+      max-width: 900px;
       height: auto;
-      opacity: 0.17;
-      filter: blur(3.5px);
-      mix-blend-mode: multiply;
+      opacity: 0.16;
+      filter: blur(3px);
       pointer-events: none;
       z-index: 0;
       user-select: none;
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     body.panel-open .watermark-bg {
       opacity: 0.06;
-      transform: translate(-50%, -50%) scale(1.08);
+      transform: translate(-50%, -50%) scale(1.06);
     }
 
     body.hakkimizda-mode .watermark-bg {
       opacity: 0.11;
-      transform: translate(-50%, -44%) scale(1.12);
+      transform: translate(-50%, -44%) scale(1.1);
     }
 
-    /* Kompakt Üst Header */
+    /* Üst Header & Logo */
     header {
       position: relative;
       z-index: 20;
       text-align: center;
-      padding: 8px 16px 8px;
+      padding: 8px 16px;
       border-bottom: 1px solid #d5e5f7;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
-      transition: transform 0.45s ease;
+      background: rgba(255, 255, 255, 0.9);
     }
 
     .logo-crop {
-      width: min(440px, 84vw);
-      height: 106px;
+      width: 84%;
+      max-width: 430px;
+      height: 104px;
       margin: 0 auto;
       overflow: hidden;
       display: flex;
@@ -85,8 +88,7 @@
     .brand-logo {
       width: 100%;
       height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
+      display: block;
       transition: transform 0.3s ease;
     }
 
@@ -95,7 +97,7 @@
     }
 
     .sub-bar {
-      margin-top: 2px;
+      margin-top: 3px;
       font-size: 12px;
       color: var(--text-muted);
       letter-spacing: 0.3px;
@@ -105,7 +107,7 @@
       color: var(--zal-navy);
     }
 
-    /* Yukarı-Aşağı Uzatılmış Ferah Sahne */
+    /* Ana Sahne */
     .stage {
       position: relative;
       z-index: 5;
@@ -113,7 +115,7 @@
       width: 100%;
       max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 16px 28px;
+      padding: 14px 16px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -124,15 +126,15 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 255, 255, 0.92);
+      background: #ffffff;
       color: var(--zal-navy);
       border: 1px solid #c6dcf7;
       padding: 5px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.05);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.06);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
@@ -155,7 +157,7 @@
       50% { transform: scale(1.45); opacity: 0.5; }
     }
 
-    /* Dikeyde Uzatılmış Patlatılmış Modüler Baca Yapısı */
+    /* Patlatılmış Modüler Baca Yapısı */
     .chimney-assembly {
       width: 100%;
       max-width: 960px;
@@ -164,9 +166,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-evenly;
-      gap: 14px;
-      padding: 4px 0 10px;
-      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 12px;
+      transition: all 0.5s ease;
     }
 
     .module-row {
@@ -176,11 +177,11 @@
       align-items: center;
       gap: 16px;
       cursor: pointer;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.45s ease, opacity 0.4s ease;
     }
 
     .module-row:hover {
-      transform: translateY(-3px) scale(1.016);
+      transform: translateY(-3px) scale(1.015);
     }
 
     .module-row:hover .menu-card {
@@ -190,51 +191,48 @@
     }
 
     .module-row:hover .steel-svg {
-      filter: drop-shadow(0 8px 16px rgba(10, 37, 64, 0.28)) brightness(1.04);
+      filter: drop-shadow(0 8px 16px rgba(10, 37, 64, 0.28));
     }
 
-    /* Genel Modül Ayrılma Animasyonu */
     .chimney-assembly.has-active .module-row:not(.active) {
       opacity: 0;
-      transform: translateY(50px) scale(0.88);
+      transform: translateY(45px) scale(0.9);
       pointer-events: none;
     }
 
     .chimney-assembly.has-active .module-row.active {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
-    /* HAKKIMIZDA ÖZEL ANİMASYON DURUMU */
+    /* HAKKIMIZDA ÖZEL ANİMASYON */
     .chimney-assembly.hakkimizda-active .module-row[data-page="hakkimizda"] {
       transform: translateY(-10px) scale(1.08);
       z-index: 65;
     }
 
     .chimney-assembly.hakkimizda-active .module-row[data-page="hakkimizda"] .steel-svg {
-      filter: drop-shadow(0 12px 24px rgba(0, 86, 179, 0.35)) brightness(1.08);
-      animation: capLiftGlow 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: capLiftGlow 0.8s ease forwards;
     }
 
     .chimney-assembly.hakkimizda-active .module-row[data-page="hakkimizda"] .menu-card {
       opacity: 0;
-      transform: scale(0.9);
       pointer-events: none;
     }
 
     @keyframes capLiftGlow {
       0% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-16px) scale(1.16); }
-      100% { transform: translateY(-8px) scale(1.12); }
+      45% { transform: translateY(-16px) scale(1.15); }
+      100% { transform: translateY(-8px) scale(1.1); }
     }
 
     /* Menü Kartları */
     .menu-card {
-      background: rgba(255, 255, 255, 0.93);
+      background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid var(--steel-border);
       border-radius: 11px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       box-shadow: 0 4px 12px rgba(15, 35, 60, 0.05);
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     .menu-card.left {
@@ -278,26 +276,29 @@
     }
 
     .steel-svg {
-      width: 168px;
-      height: 82px;
+      width: 166px;
+      height: 80px;
+      display: block;
       filter: drop-shadow(0 4px 8px rgba(15, 30, 50, 0.18));
-      transition: filter 0.35s ease, transform 0.45s ease;
+      transition: filter 0.3s ease;
     }
 
-    /* Standart Açılır İçerik Paneli */
+    /* Açılır İçerik Paneli */
     .page-drawer {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 50;
-      background: rgba(10, 37, 64, 0.42);
-      backdrop-filter: blur(5px);
+      background: rgba(10, 37, 64, 0.44);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 18px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.38s ease;
     }
 
     .page-drawer.open {
@@ -315,38 +316,37 @@
       border: 1px solid #cfe0f5;
       box-shadow: 0 24px 60px rgba(10, 37, 64, 0.25);
       padding: 24px 28px;
-      transform: translateY(34px) scale(0.96);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.42s ease;
     }
 
     .page-drawer.open .drawer-card {
       transform: translateY(0) scale(1);
     }
 
-    /* HAKKIMIZDA ÖZEL PERDE AÇILIŞI */
     .page-drawer.hakkimizda-special {
       align-items: flex-start;
-      padding-top: 155px;
+      padding-top: 150px;
       background: rgba(10, 37, 64, 0.32);
     }
 
     .page-drawer.hakkimizda-special .drawer-card {
       border-top: 4px solid var(--zal-blue);
       transform-origin: top center;
-      transform: perspective(1000px) rotateX(-18deg) translateY(-26px) scaleY(0.82);
+      transform: translateY(-24px) scaleY(0.84);
       opacity: 0;
-      transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+      transition: transform 0.55s ease, opacity 0.4s ease;
     }
 
     .page-drawer.hakkimizda-special.open .drawer-card {
-      transform: perspective(1000px) rotateX(0deg) translateY(0) scaleY(1);
+      transform: translateY(0) scaleY(1);
       opacity: 1;
     }
 
     .stagger-item {
       opacity: 0;
-      transform: translateY(16px);
-      animation: staggerSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translateY(14px);
+      animation: staggerSlideUp 0.5s ease forwards;
     }
 
     @keyframes staggerSlideUp {
@@ -377,23 +377,4 @@
     .drawer-title {
       font-size: 22px;
       font-weight: 800;
-      color: var(--zal-navy);
-      margin-top: 2px;
-    }
 
-    .btn-back {
-      background: var(--zal-navy);
-      color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-
-    .btn-back:hover {
-      background: var(--zal-blue);
-      transform: translateX(-2px);
