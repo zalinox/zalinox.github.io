@@ -38,7 +38,7 @@
       top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(78vw, 900px);
+      width: min(80vw, 920px);
       height: auto;
       opacity: 0.17;
       filter: blur(3.5px);
@@ -46,28 +46,34 @@
       pointer-events: none;
       z-index: 0;
       user-select: none;
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.panel-open .watermark-bg {
-      opacity: 0.07;
-      transform: translate(-50%, -50%) scale(1.05);
+      opacity: 0.06;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    body.hakkimizda-mode .watermark-bg {
+      opacity: 0.11;
+      transform: translate(-50%, -44%) scale(1.12);
     }
 
     /* Kompakt Üst Header */
     header {
       position: relative;
-      z-index: 10;
+      z-index: 20;
       text-align: center;
       padding: 8px 16px 8px;
       border-bottom: 1px solid #d5e5f7;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(6px);
+      transition: transform 0.45s ease;
     }
 
     .logo-crop {
       width: min(440px, 84vw);
-      height: 112px;
+      height: 106px;
       margin: 0 auto;
       overflow: hidden;
       display: flex;
@@ -99,19 +105,19 @@
       color: var(--zal-navy);
     }
 
-    /* Tek Ekrana Oturan Ana Sahne */
+    /* Yukarı-Aşağı Uzatılmış Ferah Sahne */
     .stage {
       position: relative;
       z-index: 5;
       flex: 1;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 8px 16px 14px;
+      padding: 16px 16px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
     }
 
     .hint-badge {
@@ -121,12 +127,19 @@
       background: rgba(255, 255, 255, 0.92);
       color: var(--zal-navy);
       border: 1px solid #c6dcf7;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(10, 37, 64, 0.05);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    body.panel-open .hint-badge {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
     }
 
     .hint-dot {
@@ -142,59 +155,86 @@
       50% { transform: scale(1.45); opacity: 0.5; }
     }
 
-    /* Patlatılmış Modüler Baca Yapısı */
+    /* Dikeyde Uzatılmış Patlatılmış Modüler Baca Yapısı */
     .chimney-assembly {
       width: 100%;
-      max-width: 940px;
+      max-width: 960px;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      justify-content: space-evenly;
+      gap: 14px;
+      padding: 4px 0 10px;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .module-row {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 164px 1fr;
+      grid-template-columns: 1fr 180px 1fr;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
     .module-row:hover {
-      transform: translateY(-2px) scale(1.015);
+      transform: translateY(-3px) scale(1.016);
     }
 
     .module-row:hover .menu-card {
       border-color: var(--zal-accent);
-      box-shadow: 0 8px 22px rgba(0, 86, 179, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 86, 179, 0.16);
       background: #ffffff;
     }
 
     .module-row:hover .steel-svg {
-      filter: drop-shadow(0 8px 14px rgba(10, 37, 64, 0.28)) brightness(1.04);
+      filter: drop-shadow(0 8px 16px rgba(10, 37, 64, 0.28)) brightness(1.04);
     }
 
+    /* Genel Modül Ayrılma Animasyonu */
     .chimney-assembly.has-active .module-row:not(.active) {
-      opacity: 0.15;
-      transform: scale(0.95);
+      opacity: 0;
+      transform: translateY(50px) scale(0.88);
       pointer-events: none;
     }
 
     .chimney-assembly.has-active .module-row.active {
-      transform: scale(1.03);
+      transform: scale(1.05);
+    }
+
+    /* HAKKIMIZDA ÖZEL ANİMASYON DURUMU */
+    .chimney-assembly.hakkimizda-active .module-row[data-page="hakkimizda"] {
+      transform: translateY(-10px) scale(1.08);
+      z-index: 65;
+    }
+
+    .chimney-assembly.hakkimizda-active .module-row[data-page="hakkimizda"] .steel-svg {
+      filter: drop-shadow(0 12px 24px rgba(0, 86, 179, 0.35)) brightness(1.08);
+      animation: capLiftGlow 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .chimney-assembly.hakkimizda-active .module-row[data-page="hakkimizda"] .menu-card {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    @keyframes capLiftGlow {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-16px) scale(1.16); }
+      100% { transform: translateY(-8px) scale(1.12); }
     }
 
     /* Menü Kartları */
     .menu-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       border: 1.5px solid var(--steel-border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      box-shadow: 0 3px 10px rgba(15, 35, 60, 0.05);
-      transition: all 0.25s ease;
+      border-radius: 11px;
+      padding: 11px 16px;
+      box-shadow: 0 4px 12px rgba(15, 35, 60, 0.05);
+      transition: all 0.3s ease;
     }
 
     .menu-card.left {
@@ -206,29 +246,29 @@
     }
 
     .menu-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--zal-navy);
       letter-spacing: 0.3px;
     }
 
     .menu-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .tech-label {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #253447;
     }
 
     .tech-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--zal-blue);
       font-weight: 600;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .steel-part-box {
@@ -238,26 +278,26 @@
     }
 
     .steel-svg {
-      width: 152px;
-      height: 70px;
-      filter: drop-shadow(0 4px 7px rgba(15, 30, 50, 0.18));
-      transition: filter 0.3s ease;
+      width: 168px;
+      height: 82px;
+      filter: drop-shadow(0 4px 8px rgba(15, 30, 50, 0.18));
+      transition: filter 0.35s ease, transform 0.45s ease;
     }
 
-    /* Açılır İçerik Sayfa Paneli */
+    /* Standart Açılır İçerik Paneli */
     .page-drawer {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(10, 37, 64, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(10, 37, 64, 0.42);
+      backdrop-filter: blur(5px);
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 18px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.4s ease;
     }
 
     .page-drawer.open {
@@ -269,18 +309,51 @@
       background: #ffffff;
       width: 100%;
       max-width: 820px;
-      max-height: 88vh;
+      max-height: 86vh;
       overflow-y: auto;
       border-radius: 16px;
       border: 1px solid #cfe0f5;
       box-shadow: 0 24px 60px rgba(10, 37, 64, 0.25);
       padding: 24px 28px;
-      transform: translateY(30px) scale(0.97);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(34px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .page-drawer.open .drawer-card {
       transform: translateY(0) scale(1);
+    }
+
+    /* HAKKIMIZDA ÖZEL PERDE AÇILIŞI */
+    .page-drawer.hakkimizda-special {
+      align-items: flex-start;
+      padding-top: 155px;
+      background: rgba(10, 37, 64, 0.32);
+    }
+
+    .page-drawer.hakkimizda-special .drawer-card {
+      border-top: 4px solid var(--zal-blue);
+      transform-origin: top center;
+      transform: perspective(1000px) rotateX(-18deg) translateY(-26px) scaleY(0.82);
+      opacity: 0;
+      transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+
+    .page-drawer.hakkimizda-special.open .drawer-card {
+      transform: perspective(1000px) rotateX(0deg) translateY(0) scaleY(1);
+      opacity: 1;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: staggerSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes staggerSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .drawer-top {
@@ -318,476 +391,9 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.25s ease;
+      transition: background 0.25s ease, transform 0.2s ease;
     }
 
     .btn-back:hover {
       background: var(--zal-blue);
-    }
-
-    .drawer-body p {
-      line-height: 1.6;
-      color: #334155;
-      margin-bottom: 12px;
-      font-size: 14.5px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .info-box {
-      background: #f4f9ff;
-      border: 1px solid #d5e5f7;
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .info-box h4 {
-      color: var(--zal-navy);
-      margin-bottom: 5px;
-      font-size: 15px;
-    }
-
-    .info-box p {
-      font-size: 13.5px;
-      margin-bottom: 0;
-    }
-
-    .quote-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .quote-form input,
-    .quote-form select,
-    .quote-form textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .quote-form textarea {
-      grid-column: 1 / -1;
-      min-height: 80px;
-    }
-
-    .btn-submit {
-      grid-column: 1 / -1;
-      background: #16a34a;
-      color: #ffffff;
-      border: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-submit:hover {
-      background: #15803d;
-    }
-
-    .contact-link {
-      display: inline-block;
-      margin-top: 5px;
-      color: var(--zal-blue);
-      font-weight: 600;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    @media (max-width: 768px) {
-      .logo-crop {
-        height: 84px;
-      }
-      .module-row {
-        grid-template-columns: 1fr;
-        text-align: center;
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid var(--steel-border);
-        border-radius: 12px;
-        padding: 10px;
-        gap: 6px;
-      }
-      .menu-card.left,
-      .menu-card.right {
-        text-align: center;
-        border: none;
-        box-shadow: none;
-        padding: 2px;
-        background: transparent;
-      }
-      .quote-form {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Paylaşılan Metalik Shader & Defs (3B Paslanmaz Çelik Efekti) -->
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <!-- Fırçalanmış Paslanmaz Çelik Ana Gövde -->
-      <linearGradient id="inoxBody" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#5d6773"/>
-        <stop offset="14%" stop-color="#9aa4b0"/>
-        <stop offset="28%" stop-color="#f2f6fa"/>
-        <stop offset="38%" stop-color="#cbd3dd"/>
-        <stop offset="56%" stop-color="#8893a0"/>
-        <stop offset="76%" stop-color="#dfe6ee"/>
-        <stop offset="90%" stop-color="#76818e"/>
-        <stop offset="100%" stop-color="#4e5762"/>
-      </linearGradient>
-
-      <!-- Kelepçe & Flanş Parlak Çelik -->
-      <linearGradient id="inoxClamp" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#48515c"/>
-        <stop offset="25%" stop-color="#ffffff"/>
-        <stop offset="50%" stop-color="#9ca6b3"/>
-        <stop offset="80%" stop-color="#eef3f8"/>
-        <stop offset="100%" stop-color="#3f4752"/>
-      </linearGradient>
-
-      <!-- İç Boru Derinlik Gölgelendirmesi -->
-      <linearGradient id="inoxInner" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#2b323b"/>
-        <stop offset="45%" stop-color="#6b7582"/>
-        <stop offset="80%" stop-color="#a6b0bd"/>
-        <stop offset="100%" stop-color="#3a424d"/>
-      </linearGradient>
-
-      <!-- Yüksek Yoğunluklu Taşyünü Dokusu -->
-      <linearGradient id="rockwoolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#bfa658"/>
-        <stop offset="45%" stop-color="#d8c37c"/>
-        <stop offset="80%" stop-color="#9c833c"/>
-        <stop offset="100%" stop-color="#7a6529"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <!-- Arka Plan Belirgin Bulanık ZAL Amblemi -->
-  <img src="favicon.png" alt="ZAL Filigran" class="watermark-bg" />
-
-  <!-- Kompakt Üst Başlık & ZALINOX Logosu -->
-  <header>
-    <div class="logo-crop" onclick="closeDrawer()">
-      <img src="logo.jpg" alt="ZALINOX Paslanmaz Çelik Baca ve Endüstriyel Çözümler" class="brand-logo" />
-    </div>
-    <div class="sub-bar">
-      <strong>MODÜLER ETKİLEŞİMLİ BACA SİSTEMİ</strong> — İncelemek istediğiniz baca modülüne tıklayın
-    </div>
-  </header>
-
-  <!-- Tek Ekrana Sığan Ana Sahne -->
-  <main class="stage">
-    <div class="hint-badge">
-      <span class="hint-dot"></span>
-      Bir modül seçerek ilgili sayfayı açın
-    </div>
-
-    <section class="chimney-assembly" id="chimneyAssembly">
-
-      <!-- 1. MODÜL: DÜZ TEPE PANJUR ŞAPKA -> HAKKIMIZDA -->
-      <div class="module-row" data-page="hakkimizda" onclick="openPage('hakkimizda', this)">
-        <div class="menu-card left">
-          <div class="menu-title">HAKKIMIZDA</div>
-          <div class="menu-sub">20 Yıllık Tecrübe & Mühendislik</div>
-        </div>
-        <div class="steel-part-box">
-          <svg class="steel-svg" viewBox="0 0 240 112">
-            <!-- Düz Tepe Tabla + Damlalık Eteği -->
-            <polygon points="24,14 216,14 224,20 16,20" fill="#eef3f8" stroke="#475569" stroke-width="1"/>
-            <rect x="16" y="20" width="208" height="9" rx="1.5" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Köşe Dikmeleri -->
-            <rect x="44" y="29" width="8" height="34" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1"/>
-            <rect x="188" y="29" width="8" height="34" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1"/>
-            <!-- 3 Katlı Eğimli Panjur Kanatları -->
-            <polygon points="36,34 204,34 209,40 31,40" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1"/>
-            <polygon points="36,44 204,44 209,50 31,50" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1"/>
-            <polygon points="36,54 204,54 209,60 31,60" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1"/>
-            <!-- Alt Geçme Boğazı & Kelepçe -->
-            <rect x="66" y="63" width="108" height="34" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="120" cy="97" rx="54" ry="6" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <rect x="63" y="84" width="114" height="7" rx="2" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1"/>
-            <rect x="172" y="82" width="10" height="11" rx="1.5" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="menu-card right">
-          <div class="tech-label">DÜZ TEPE PANJUR & YAĞMUR ŞAPKASI</div>
-          <div class="tech-sub">1. Modül — 920x920 mm / Özel İmalat</div>
-        </div>
-      </div>
-
-      <!-- 2. MODÜL: ÇİFT CİDARLI TAŞYÜNÜ İZOLASYONLU BORU -> ÜRÜNLERİMİZ -->
-      <div class="module-row" data-page="urunlerimiz" onclick="openPage('urunlerimiz', this)">
-        <div class="menu-card left">
-          <div class="tech-label">ÇİFT CİDARLI TAŞYÜNÜ İZOLASYONLU BORU</div>
-          <div class="tech-sub">2. Modül — AISI 316L / 304 Paslanmaz</div>
-        </div>
-        <div class="steel-part-box">
-          <svg class="steel-svg" viewBox="0 0 240 112">
-            <!-- Ana Silindirik Gövde -->
-            <path d="M66,14 L66,94 A54,7 0 0,0 174,94 L174,14 Z" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Üst Ağız Elipsi (Dış + Taşyünü + İç Cidar) -->
-            <ellipse cx="120" cy="14" rx="54" ry="7" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="120" cy="14" rx="46" ry="5.5" fill="url(#rockwoolGrad)" stroke="#78683a" stroke-width="0.9"/>
-            <ellipse cx="120" cy="14" rx="34" ry="4" fill="url(#inoxInner)" stroke="#1e293b" stroke-width="1"/>
-            <!-- Teknik Kesit Penceresi (Taşyünü + AISI 316L İç Boru Görünümü) -->
-            <rect x="120" y="23" width="38" height="62" rx="1" fill="url(#rockwoolGrad)" stroke="#5c4d22" stroke-width="1"/>
-            <rect x="120" y="23" width="16" height="62" fill="url(#inoxInner)" stroke="#334155" stroke-width="0.9"/>
-            <!-- Taşyünü Elyaf Çizgileri -->
-            <line x1="140" y1="30" x2="154" y2="33" stroke="#786327" stroke-width="0.8"/>
-            <line x1="139" y1="45" x2="155" y2="43" stroke="#786327" stroke-width="0.8"/>
-            <line x1="140" y1="60" x2="154" y2="63" stroke="#786327" stroke-width="0.8"/>
-            <line x1="139" y1="75" x2="155" y2="73" stroke="#786327" stroke-width="0.8"/>
-            <!-- Üst & Alt Kenet Kelepçeleri -->
-            <rect x="63" y="18" width="114" height="6.5" rx="2" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1"/>
-            <rect x="63" y="85" width="114" height="6.5" rx="2" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1"/>
-            <rect x="172" y="16" width="9" height="10" rx="1.5" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
-            <rect x="172" y="83" width="9" height="10" rx="1.5" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="menu-card right">
-          <div class="menu-title">ÜRÜNLERİMİZ</div>
-          <div class="menu-sub">Tek / Çift Cidar, Kaskad & Şaft Şapkaları</div>
-        </div>
-      </div>
-
-      <!-- 3. MODÜL: 45° S-OFSET DİRSEK -> PROJELER & BELGELER -->
-      <div class="module-row" data-page="belgeler" onclick="openPage('belgeler', this)">
-        <div class="menu-card left">
-          <div class="menu-title">PROJELER & BELGELER</div>
-          <div class="menu-sub">CE Sertifikaları & UBKS Onaylı Çözümler</div>
-        </div>
-        <div class="steel-part-box">
-          <svg class="steel-svg" viewBox="0 0 240 112">
-            <!-- 3 Segmentli 45 Derece Paslanmaz Dirsek -->
-            <path d="M74,12 L176,12 L176,34 L154,74 L154,96 L52,96 L52,74 L74,34 Z" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="125" cy="12" rx="51" ry="6" fill="url(#inoxInner)" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="103" cy="96" rx="51" ry="6" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Kaynak / Kenet Boğum Çizgileri -->
-            <path d="M74,34 Q125,40 176,34" fill="none" stroke="#334155" stroke-width="1.6"/>
-            <path d="M52,74 Q103,80 154,74" fill="none" stroke="#334155" stroke-width="1.6"/>
-            <!-- Üst ve Alt Kelepçe -->
-            <rect x="71" y="15" width="108" height="6.5" rx="2" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1"/>
-            <rect x="49" y="85" width="108" height="6.5" rx="2" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1"/>
-            <rect x="174" y="13" width="9" height="10" rx="1.5" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
-            <rect x="152" y="83" width="9" height="10" rx="1.5" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="menu-card right">
-          <div class="tech-label">45° S-OFSET DİRSEK & KELEPÇE GRUBU</div>
-          <div class="tech-sub">3. Modül — Gaz Sızdırmaz Kenet Sistemi</div>
-        </div>
-      </div>
-
-      <!-- 4. MODÜL: TEMİZLEME KAPAKLI & DRENAJLI T-MODÜL -> TEKLİF AL -->
-      <div class="module-row" data-page="teklif" onclick="openPage('teklif', this)">
-        <div class="menu-card left">
-          <div class="tech-label">TEMİZLEME KAPAKLI & DRENAJLI T-MODÜL</div>
-          <div class="tech-sub">4. Modül — Yoğuşma Tahliye & Kontrol</div>
-        </div>
-        <div class="steel-part-box">
-          <svg class="steel-svg" viewBox="0 0 240 112">
-            <!-- Ana Dikey T Gövde -->
-            <path d="M68,10 L68,90 A48,6 0 0,0 164,90 L164,10 Z" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="116" cy="10" rx="48" ry="6" fill="url(#inoxInner)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Sağ Yatay Branşman Çıkışı -->
-            <rect x="148" y="30" width="54" height="44" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="202" cy="52" rx="6" ry="22" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1.2"/>
-            <rect x="192" y="29" width="6" height="46" rx="1.5" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1"/>
-            <!-- Ön Temizleme & Kontrol Kapağı + Kilit Mandalları -->
-            <rect x="82" y="35" width="46" height="36" rx="3" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1.2"/>
-            <rect x="86" y="39" width="38" height="28" rx="1.5" fill="none" stroke="#475569" stroke-width="0.9"/>
-            <circle cx="91" cy="53" r="2.2" fill="#1e293b"/>
-            <circle cx="119" cy="53" r="2.2" fill="#1e293b"/>
-            <!-- Alt Yoğuşma Drenaj Borusu -->
-            <path d="M116,96 L116,104 L128,104" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="menu-card right">
-          <div class="menu-title">TEKLİF AL</div>
-          <div class="menu-sub">Online Proje Keşif & Fiyat Talebi</div>
-        </div>
-      </div>
-
-      <!-- 5. MODÜL: ZEMİN TAŞIMA SEHPASI & KONSOL -> İLETİŞİM -->
-      <div class="module-row" data-page="iletisim" onclick="openPage('iletisim', this)">
-        <div class="menu-card left">
-          <div class="menu-title">İLETİŞİM</div>
-          <div class="menu-sub">Yenal & Tuğba Zaloğlu — Ankara</div>
-        </div>
-        <div class="steel-part-box">
-          <svg class="steel-svg" viewBox="0 0 240 100">
-            <!-- Arka Dikmeler (3B Derinlik) -->
-            <rect x="74" y="22" width="9" height="52" fill="#64748b" stroke="#334155" stroke-width="1"/>
-            <rect x="157" y="22" width="9" height="52" fill="#64748b" stroke="#334155" stroke-width="1"/>
-            <!-- Üst Taşıyıcı Tabla + Flanş Halkası -->
-            <polygon points="56,14 184,14 196,24 44,24" fill="#dbe3ec" stroke="#334155" stroke-width="1.2"/>
-            <ellipse cx="120" cy="18" rx="44" ry="5" fill="url(#inoxInner)" stroke="#1e293b" stroke-width="1.2"/>
-            <rect x="44" y="24" width="152" height="8" rx="1.5" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Ön Ağır Hizmet Dikmeleri -->
-            <rect x="52" y="32" width="13" height="54" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <rect x="175" y="32" width="13" height="54" fill="url(#inoxBody)" stroke="#334155" stroke-width="1.2"/>
-            <!-- Alt Yatay Kayıt & Dübel Taban Plakaları -->
-            <rect x="65" y="66" width="110" height="7" fill="url(#inoxClamp)" stroke="#334155" stroke-width="1"/>
-            <polygon points="40,86 76,86 80,92 36,92" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1.1"/>
-            <polygon points="164,86 200,86 204,92 160,92" fill="url(#inoxClamp)" stroke="#1e293b" stroke-width="1.1"/>
-          </svg>
-        </div>
-        <div class="menu-card right">
-          <div class="tech-label">ZEMİN TAŞIMA SEHPASI & KONSOL</div>
-          <div class="tech-sub">5. Modül — Ağır Hizmet Taşıyıcı Kaide</div>
-        </div>
-      </div>
-
-    </section>
-  </main>
-
-  <!-- Animasyonla Açılan İçerik Penceresi -->
-  <div class="page-drawer" id="pageDrawer" onclick="if(event.target===this) closeDrawer()">
-    <div class="drawer-card">
-      <div class="drawer-top">
-        <div>
-          <div class="drawer-tag" id="drawerTag">MODÜL DETAYI</div>
-          <h2 class="drawer-title" id="drawerTitle">Başlık</h2>
-        </div>
-        <button class="btn-back" onclick="closeDrawer()">← Modüler Sisteme Dön</button>
-      </div>
-      <div class="drawer-body" id="drawerBody"></div>
-    </div>
-  </div>
-
-  <script>
-    const pages = {
-      hakkimizda: {
-        tag: "1. MODÜL — DÜZ TEPE ŞAPKA",
-        title: "Hakkımızda | ZALINOX®",
-        html: `
-          <p><strong>ZALINOX® Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, <strong>20 yıllık sektör tecrübesiyle</strong> konut projelerinden ticari yapılara, sanayi tesislerinden enerji merkezlerine kadar geniş bir alanda güvenilir baca ve havalandırma çözümleri sunmaktadır.</p>
-          <p><strong>Ankara merkezli üretim ve montaj gücümüzle</strong>; modern lazer kesim ve hassas abkant büküm teknolojileri kullanarak AISI 316L ve AISI 304 kalite paslanmaz çelik baca sistemleri, panjurlu şaft şapkaları ve endüstriyel havalandırma ekipmanları imal ediyoruz.</p>
-          <div class="grid-2">
-            <div class="info-box">
-              <h4>Mühendislik & Standart Uyum</h4>
-              <p>EN 1856-1 ve EN 1856-2 normlarına uygun gaz sızdırmazlık, ısı yalıtımı ve çekiş hesaplarıyla anahtar teslim projelendirme.</p>
-            </div>
-            <div class="info-box">
-              <h4>Yetkin Saha & Denetim Kadrosu</h4>
-              <p>MYK belgeli montaj ve kontrol ekibimizle UBKS kayıtları, sızdırmazlık testleri ve periyodik baca kontrollerinde eksiksiz hizmet.</p>
-            </div>
-          </div>
-        `
-      },
-      urunlerimiz: {
-        tag: "2. MODÜL — İZOLASYONLU GÖVDE",
-        title: "Ürünlerimiz & Baca Sistemleri",
-        html: `
-          <p>Doğalgaz, sıvı yakıt, katı yakıt, jeneratör ve endüstriyel proses hatlarına uygun modüler baca gruplarımız:</p>
-          <div class="grid-2">
-            <div class="info-box">
-              <h4>Çift Cidarlı İzolasyonlu Bacalar</h4>
-              <p>AISI 316L iç cidar, yüksek yoğunluklu taşyünü yalıtım (30–50 mm) ve AISI 304 dış cidar ile dış cephe ve merkezi sistem uygulamaları (Ø100–Ø1200 mm).</p>
-            </div>
-            <div class="info-box">
-              <h4>Tek Cidarlı & Kaskad Sistemler</h4>
-              <p>Şaft içi uygulamalar ve yoğuşmalı kazan kaskad bağlantıları için pozitif basınç (P1/H1) dayanımlı silikon contalı modüller.</p>
-            </div>
-            <div class="info-box">
-              <h4>Panjurlu Şaft & Baca Şapkaları</h4>
-              <p>920x920 mm ve projeye özel ölçülerde, düz tepe veya zarf bükümlü, yağmur ve rüzgâr korumalı galvaniz / paslanmaz şapkalar.</p>
-            </div>
-            <div class="info-box">
-              <h4>Jeneratör & Endüstriyel Egzoz</h4>
-              <p>Yüksek sıcaklık ve titreşime dayanıklı kompansatörlü, flanşlı ve susturuculu özel üretim baca hatları.</p>
-            </div>
-          </div>
-        `
-      },
-      belgeler: {
-        tag: "3. MODÜL — 45° S-OFSET DİRSEK",
-        title: "Projeler, Sertifikalar & UBKS",
-        html: `
-          <p>Tüm baca imalat ve montaj süreçlerimiz ulusal ve uluslararası denetim kriterlerine uygun olarak belgelendirilmektedir.</p>
-          <div class="grid-2">
-            <div class="info-box">
-              <h4>CE & EN 1856 Uygunluk</h4>
-              <p>Sıcaklık, basınç, yoğuşma direnci (W) ve korozyon dayanımı (V2) testlerinden onaylı ürün sertifikasyonu.</p>
-            </div>
-            <div class="info-box">
-              <h4>UBKS & MYK Yetkili Uygulama</h4>
-              <p>Ulusal Baca Kontrol Sistemi (UBKS) kayıtları, sızdırmazlık testleri ve MYK Seviye 3/4 belgeli uzman kadro ile kontrol.</p>
-            </div>
-          </div>
-        `
-      },
-      teklif: {
-        tag: "4. MODÜL — DRENAJLI T-MODÜL",
-        title: "Hızlı Proje & Teklif Talebi",
-        html: `
-          <p>Projenize ait baca çapı, metre bilgisi veya özel şapka ölçülerini iletin; mühendislik ekibimiz aynı gün dönüş yapsın.</p>
-          <form class="quote-form" onsubmit="sendWhatsAppQuote(event)">
-            <input type="text" id="qName" placeholder="Adınız Soyadınız / Firma" required />
-            <input type="tel" id="qPhone" placeholder="Telefon Numaranız" required />
-            <select id="qType">
-              <option value="Çift Cidarlı Paslanmaz Baca">Çift Cidarlı Paslanmaz Baca</option>
-              <option value="Tek Cidarlı / Kaskad Baca">Tek Cidarlı / Kaskad Baca</option>
-              <option value="Panjurlu Baca / Şaft Şapkası">Panjurlu Baca / Şaft Şapkası</option>
-              <option value="Jeneratör / Endüstriyel Baca">Jeneratör / Endüstriyel Baca</option>
-            </select>
-            <input type="text" id="qDim" placeholder="Çap / Ölçü ve Yükseklik (Örn: Ø250 - 12m)" />
-            <textarea id="qNote" placeholder="Proje detayları veya notunuz..."></textarea>
-            <button type="submit" class="btn-submit">WhatsApp ile Hızlı Teklif Gönder</button>
-          </form>
-        `
-      },
-      iletisim: {
-        tag: "5. MODÜL — ZEMİN TAŞIMA SEHPASI",
-        title: "İletişim Bilgileri",
-        html: `
-          <p>Proje keşif, teknik danışmanlık ve siparişleriniz için doğrudan yetkililerimize ulaşabilirsiniz.</p>
-          <div class="grid-2">
-            <div class="info-box">
-              <h4>Yenal Zaloğlu</h4>
-              <p>Genel Müdür</p>
-              <a class="contact-link" href="tel:+905357002223">📞 0535 700 22 23</a><br/>
-              <a class="contact-link" href="mailto:yenal@zalinox.com">✉️ yenal@zalinox.com</a>
-            </div>
-            <div class="info-box">
-              <h4>Tuğba Zaloğlu</h4>
-              <p>Satış & Proje Koordinasyonu</p>
-              <a class="contact-link" href="tel:+905550936694">📞 0555 093 66 94</a><br/>
-              <a class="contact-link" href="mailto:tugba@zalinox.com">✉️ tugba@zalinox.com</a><br/>
-              <a class="contact-link" href="mailto:satis@zalinox.com">✉️ satis@zalinox.com</a>
-            </div>
-          </div>
-          <div class="info-box" style="margin-top:12px;">
-            <h4>Kurumsal İletişim — Ankara</h4>
-            <p>Genel E-Posta: <strong>info@zalinox.com</strong> | Muhasebe: <strong>muhasebe@zalinox.com</strong></p>
-          </div>
-        `
-      }
-    };
-
-    function openPage(key, rowEl) {
-      const assembly = document.getElementById('chimneyAssembly');
-      document.querySelectorAll('.module-row').forEach(r => r.classList.remove('active'));
-      rowEl.classList.add('active');
-      assembly.classList.add('has-active');
-      document.body.classList.add('panel-open');
-
-      const data = pages[key];
-      document.getElementById('drawerTag').textContent = data.tag;
-      document.getElementById('drawerTitle').textContent = data.title;
-      document.getElementById('drawerBody').innerHTML = data.html;
-
+      transform: translateX(-2px);
