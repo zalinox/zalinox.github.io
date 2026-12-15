@@ -437,7 +437,7 @@
       <div class="module-row" data-page="hakkimizda" onclick="openPage('hakkimizda', this)">
         <div class="menu-card left">
           <div class="menu-title">HAKKIMIZDA</div>
-          <div class="menu-sub">Kurumsal Yapı & Mühendislik</div>
+          <div class="menu-sub">20 Yıllık Tecrübe & Mühendislik</div>
         </div>
         <div class="steel-part-box">
           <svg class="steel-svg" viewBox="0 0 220 110">
@@ -568,15 +568,15 @@
         tag: "1. MODÜL — DÜZ TEPE ŞAPKA",
         title: "Hakkımızda | ZALINOX®",
         html: `
-          <p><strong>ZALINOX Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, konut, ticari bina ve sanayi tesisleri için yüksek korozyon dayanımlı AISI 316L ve AISI 304 kalite paslanmaz çelik baca sistemleri ile özel endüstriyel şaft şapkaları üretmektedir.</p>
+          <p><strong>ZALINOX® Paslanmaz Çelik Baca ve Endüstriyel Çözümler</strong>, <strong>20 yıllık sektör tecrübesi</strong> ve Ankara merkezli üretim & montaj gücüyle konut, ticari yapı ve sanayi tesisleri için yüksek korozyon dayanımlı AISI 316L ve AISI 304 paslanmaz çelik baca sistemleri ile endüstriyel havalandırma/şaft çözümleri sunmaktadır.</p>
           <div class="grid-2">
             <div class="info-box">
-              <h4>Mühendislik & Standart Uyum</h4>
-              <p>EN 1856-1 ve EN 1856-2 standartlarına uygun sızdırmazlık, ısı yalıtımı ve çekiş hesaplarıyla projelendirme.</p>
+              <h4>Ankara Merkezli Üretim & Türkiye Geneli Montaj</h4>
+              <p>Modern lazer kesim ve hassas abkant büküm altyapımızla standart modüllerin yanı sıra projeye özel ölçülerde imalat ve anahtar teslim montaj hizmeti veriyoruz.</p>
             </div>
             <div class="info-box">
-              <h4>Özel Lazer Kesim & Abkant İmalat</h4>
-              <p>920x920 mm ve özel ölçülerde panjurlu baca şapkaları, susturucular ve endüstriyel havalandırma ekipmanları.</p>
+              <h4>Mühendislik & Standart Uyum</h4>
+              <p>EN 1856-1 ve EN 1856-2 standartlarına uygun sızdırmazlık, ısı yalıtımı, çekiş hesapları ve UBKS kayıt süreçlerinde tam teknik destek.</p>
             </div>
           </div>
         `
@@ -650,61 +650,17 @@
           <p>Proje keşif, teknik danışmanlık ve siparişleriniz için doğrudan yetkililerimize ulaşabilirsiniz.</p>
           <div class="grid-2">
             <div class="info-box">
-              <h4>Yenal Zaloğlu</h4>
+              <h4>Yenal ZALOĞLU</h4>
               <p>Genel Müdür</p>
-              <a class="contact-link" href="tel:+905357002223">📞 0535 700 22 23</a><br/>
+              <a class="contact-link" href="tel:+905357002223">📞 +90 535 700 22 23</a><br/>
               <a class="contact-link" href="mailto:yenal@zalinox.com">✉️ yenal@zalinox.com</a>
             </div>
             <div class="info-box">
-              <h4>Tuğba Zaloğlu</h4>
+              <h4>Tuğba ZALOĞLU</h4>
               <p>Satış & Proje Koordinasyonu</p>
-              <a class="contact-link" href="mailto:tugba@zalinox.com">✉️ tugba@zalinox.com</a><br/>
-              <a class="contact-link" href="mailto:satis@zalinox.com">✉️ satis@zalinox.com</a>
+              <a class="contact-link" href="tel:+905550936694">📞 +90 555 093 66 94</a><br/>
+              <a class="contact-link" href="mailto:tugba@zalinox.com">✉️ tugba@zalinox.com</a>
             </div>
           </div>
           <div class="info-box" style="margin-top:14px;">
-            <h4>Kurumsal İletişim — Ankara</h4>
-            <p>Genel E-Posta: <strong>info@zalinox.com</strong> | Muhasebe: <strong>muhasebe@zalinox.com</strong></p>
-          </div>
-        `
-      }
-    };
-
-    function openPage(key, rowEl) {
-      const assembly = document.getElementById('chimneyAssembly');
-      document.querySelectorAll('.module-row').forEach(r => r.classList.remove('active'));
-      rowEl.classList.add('active');
-      assembly.classList.add('has-active');
-      document.body.classList.add('panel-open');
-
-      const data = pages[key];
-      document.getElementById('drawerTag').textContent = data.tag;
-      document.getElementById('drawerTitle').textContent = data.title;
-      document.getElementById('drawerBody').innerHTML = data.html;
-
-      setTimeout(() => {
-        document.getElementById('pageDrawer').classList.add('open');
-      }, 220);
-    }
-
-    function closeDrawer() {
-      document.getElementById('pageDrawer').classList.remove('open');
-      document.body.classList.remove('panel-open');
-      const assembly = document.getElementById('chimneyAssembly');
-      assembly.classList.remove('has-active');
-      document.querySelectorAll('.module-row').forEach(r => r.classList.remove('active'));
-    }
-
-    function sendWhatsAppQuote(e) {
-      e.preventDefault();
-      const name = document.getElementById('qName').value;
-      const phone = document.getElementById('qPhone').value;
-      const type = document.getElementById('qType').value;
-      const dim = document.getElementById('qDim').value;
-      const note = document.getElementById('qNote').value;
-      const msg = `Merhaba ZALINOX, web sitenizden teklif talebi:\nAd/Firma: ${name}\nTel: ${phone}\nSistem: ${type}\nÖlçü: ${dim}\nNot: ${note}`;
-      window.open(`https://wa.me/905357002223?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-  </script>
-</body>
-</html>
+            <h4>Kur
